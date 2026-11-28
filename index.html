@@ -29,9 +29,11 @@
 
   /* Options grid */
   .opts { display:flex; gap:12px; flex-wrap:wrap; }
-  .opt { flex:1 1 100%; background:var(--cream); border:2px solid #ddd; border-radius:10px; padding:14px; cursor:pointer; transition:0.15s; display:flex; align-items:center; gap:12px; }
+  .opt { flex:1 1 100%; background:var(--cream); border:2px solid #ddd; border-radius:10px; padding:14px; cursor:pointer; transition:0.15s; display:flex; align-items:center; gap:12px; position:relative; }
+  .opt:not(.selected) { opacity:0.75; filter:grayscale(20%); }
   .opt:hover { border-color:var(--light); }
-  .opt.selected { border-color:var(--terracotta); background:#fff6e8; }
+  .opt.selected { border-color:var(--terracotta); background:#fff6e8; outline:3px solid var(--terracotta); }
+  .opt.selected::after { content:'\2713'; position:absolute; top:8px; right:8px; background:var(--terracotta); color:white; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:bold; }
   .opt img { width:60px; height:60px; object-fit:cover; border-radius:8px; }
   .opt .info { flex:1; }
   .opt .name { font-weight:700; font-size:1em; }
