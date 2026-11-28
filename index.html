@@ -152,11 +152,12 @@
 
 <!-- Step 3: Photo -->
 <div class="card">
-  <h2>3. Tu foto <span style="color:var(--light);font-size:0.75em">(opcional — la restauramos gratis)</span></h2>
+  <h2>3. ¿Para quién es?</h2>
   <div class="field">
-    <label>Comparte un enlace o describe tu foto</label>
-    <textarea id="photoNote" rows="2" placeholder="Ej: Foto de mis abuelos, la tengo en WhatsApp..."></textarea>
+    <label>¿Para quién es el regalo y cuál es la ocasión especial?</label>
+    <textarea id="photoNote" rows="2" placeholder="Ej: Para mi mamá por su cumpleaños, con una foto de cuando éramos niños..."></textarea>
   </div>
+  <p style="color:var(--light);font-size:0.85em">La foto y el link de pago se coordinan por WhatsApp al confirmar el pedido. También te contaremos promociones y descuentos especiales.</p>
 </div>
 
 <!-- Step 4: Delivery -->
@@ -186,7 +187,7 @@
 
 <button class="cta" onclick="sendOrder()">
   Enviar pedido por WhatsApp
-  <small>Recibirás confirmación en minutos</small>
+  <small>Te confirmamos, coordinamos la foto y el pago</small>
 </button>
 
 <div class="footer">
@@ -295,7 +296,7 @@ function sendOrder() {
   if (addr) msg += `\nDireccion: ${addr}`;
   if (phone) msg += `\nTelefono: ${phone}`;
 
-  let url = 'https://wa.me/573008476048?text=' + encodeURIComponent(msg);
+  let url = 'https://wa.me/573022131094?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
 }
 
