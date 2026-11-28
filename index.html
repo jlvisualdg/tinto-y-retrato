@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinto y Retrato · Café de origen</title>
+<style>
+  :root {
+    --cream: #F5EDE0;
+    --dark: #3A2211;
+    --light: #8B6F4E;
+    --red: #CC2D45;
+    --terracotta: #C75B39;
+    --green: #4A7C59;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, serif; background: var(--cream); color: var(--dark); line-height:1.5; }
+  .container { max-width: 720px; margin:0 auto; padding:16px; }
+
+  /* Header */
+  .header { text-align:center; padding:32px 16px; border-bottom:2px solid var(--red); margin-bottom:24px; }
+  .header h1 { font-size:2.2em; letter-spacing:2px; }
+  .header h1 span:last-child { color: var(--red); }
+  .header p { color:var(--light); font-size:0.9em; margin-top:8px; }
+
+  /* Card */
+  .card { background:#fff; border-radius:12px; padding:20px; margin:16px 0; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+  .card h2 { font-size:1.1em; color:var(--dark); margin-bottom:12px; border-bottom:1px solid #eee; padding-bottom:8px; }
+
+  /* Options grid */
+  .opts { display:flex; gap:12px; flex-wrap:wrap; }
+  .opt { flex:1 1 100%; background:var(--cream); border:2px solid #ddd; border-radius:10px; padding:14px; cursor:pointer; transition:0.15s; display:flex; align-items:center; gap:12px; }
+  .opt:hover { border-color:var(--light); }
+  .opt.selected { border-color:var(--terracotta); background:#fff6e8; }
+  .opt img { width:60px; height:60px; object-fit:cover; border-radius:8px; }
+  .opt .info { flex:1; }
+  .opt .name { font-weight:700; font-size:1em; }
+  .opt .price { color:var(--red); font-weight:700; font-size:1.1em; }
+  .opt .desc { color:var(--light); font-size:0.82em; margin-top:4px; }
+
+  /* Quantity */
+  .qty { display:flex; align-items:center; gap:8px; margin-top:12px; }
+  .qty button { background:var(--cream); border:1px solid var(--light); width:36px; height:36px; border-radius:50%; font-size:1.1em; cursor:pointer; }
+  .qty span { font-size:1.3em; font-weight:700; min-width:30px; text-align:center; }
+
+  /* Form */
+  .field { margin:12px 0; }
+  .field label { display:block; font-weight:600; font-size:0.85em; color:var(--light); margin-bottom:4px; }
+  .field input, .field select, .field textarea {
+    width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px;
+    font-family:inherit; font-size:0.95em;
+  }
+  .field textarea { min-height:70px; }
+
+  /* Summary */
+  .summary { background:var(--cream); border-radius:10px; padding:16px; margin:16px 0; }
+  .summary .row { display:flex; justify-content:space-between; padding:4px 0; font-size:0.9em; }
+  .summary .total { font-size:1.3em; font-weight:700; color:var(--dark); border-top:2px solid var(--red); padding-top:8px; margin-top:8px; }
+
+  /* CTA */
+  .cta { display:block; width:100%; padding:16px; background:var(--terracotta); color:#fff;
+    border:none; border-radius:10px; font-size:1.2em; font-weight:700; cursor:pointer; }
+  .cta:hover { background:#b8532a; }
+  .cta small { display:block; font-size:0.7em; opacity:0.8; margin-top:4px; }
+
+  /* Footer */
+  .footer { text-align:center; padding:24px; color:var(--light); font-size:0.8em; border-top:1px solid #e0d0b0; margin-top:24px; }
+
+  @media(min-width:600px) {
+    .opts-2 .opt { flex:1 1 48%; }
+    .opts-4 .opt { flex:1 1 22%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1><span>TINTO</span> <span>Y RETRATO</span></h1>
+  <p>Café de origen · Líbano, Tolima · Precio justo al productor</p>
+</div>
+
+<!-- Step 1: Base -->
+<div class="card">
+  <h2>1. Elige tu café</h2>
+  <div class="opts opts-2" id="baseOpts">
+    <div class="opt" data-id="cafe-500g" onclick="selectBase('cafe-500g')">
+      <img src="img/cafe-500g.png" alt="Café 1 lb">
+      <div class="info">
+        <div class="name">Café 1 lb</div>
+        <div class="price">$55,000</div>
+        <div class="desc">500g · Grano o molido · Rinde ~40 tazas</div>
+      </div>
+    </div>
+    <div class="opt" data-id="cafe-250g" onclick="selectBase('cafe-250g')">
+      <img src="img/cafe-250g.png" alt="Café ½ lb">
+      <div class="info">
+        <div class="name">Café ½ lb</div>
+        <div class="price">$29,000</div>
+        <div class="desc">250g · Grano o molido · Rinde ~20 tazas</div>
+      </div>
+    </div>
+  </div>
+  <div class="field" style="margin-top:12px">
+    <label>Molienda</label>
+    <select id="grind">
+      <option value="grano">En grano</option>
+      <option value="molido">Molido (para filtrado/infusión)</option>
+    </select>
+  </div>
+</div>
+
+<!-- Step 2: Add-ons -->
+<div class="card">
+  <h2>2. Añade complementos <span style="color:var(--light);font-size:0.75em">(opcional)</span></h2>
+  <div class="opts opts-4" id="addonOpts">
+    <div class="opt" data-id="mug" onclick="toggleAddon('mug')">
+          <img src="img/taza.png" alt="Taza con foto">
+          <div class="info">
+            <div class="price" style="font-size:1em">+$28,000</div>
+            <div class="name">Taza con foto</div>
+            <div class="desc">Sublimada con tu foto</div>
+          </div>
+        </div>
+        <div class="opt" data-id="retablo" onclick="toggleAddon('retablo')">
+          <img src="img/retablo.png" alt="Retablo con foto">
+          <div class="info">
+            <div class="price" style="font-size:1em">+$100,000</div>
+            <div class="name">Retablo con foto</div>
+            <div class="desc">20x30cm · Madera</div>
+          </div>
+        </div>
+        <div class="opt" data-id="calendario" onclick="toggleAddon('calendario')">
+          <img src="img/calendario.png" alt="Calendario">
+          <div class="info">
+            <div class="price" style="font-size:1em">+$25,000</div>
+            <div class="name">Calendario</div>
+            <div class="desc">Personalizado 2027</div>
+          </div>
+        </div>
+        <div class="opt" data-id="posavasos" onclick="toggleAddon('posavasos')">
+          <img src="img/posavasos.png" alt="Posavasos">
+          <div class="info">
+            <div class="price" style="font-size:1em">+$12,000</div>
+            <div class="name">Posavasos</div>
+            <div class="desc">Acrilico con foto</div>
+          </div>
+        </div>
+  </div>
+  <div id="addonQtys" style="margin-top:12px"></div>
+</div>
+
+<!-- Step 3: Photo -->
+<div class="card">
+  <h2>3. Tu foto <span style="color:var(--light);font-size:0.75em">(opcional — la restauramos gratis)</span></h2>
+  <div class="field">
+    <label>Comparte un enlace o describe tu foto</label>
+    <textarea id="photoNote" rows="2" placeholder="Ej: Foto de mis abuelos, la tengo en WhatsApp..."></textarea>
+  </div>
+</div>
+
+<!-- Step 4: Delivery -->
+<div class="card">
+  <h2>4. ¿Cómo lo quieres?</h2>
+  <div class="field">
+    <label>Nombre</label>
+    <input id="name" placeholder="Tu nombre">
+  </div>
+  <div class="field">
+    <label>Dirección de entrega</label>
+    <input id="address" placeholder="Barrio, dirección, torre, apto">
+  </div>
+  <div class="field">
+    <label>Teléfono</label>
+    <input id="phone" type="tel" placeholder="300 123 4567">
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary" id="summary">
+  <h2 style="font-size:1em;color:var(--dark);margin-bottom:8px">Resumen del pedido</h2>
+  <div class="row"><span>Base</span><span id="sumBase">—</span></div>
+  <div class="row"><span>Complementos</span><span id="sumAddons">—</span></div>
+  <div class="row total"><span>Total estimado</span><span id="sumTotal">$0</span></div>
+</div>
+
+<button class="cta" onclick="sendOrder()">
+  Enviar pedido por WhatsApp
+  <small>Recibirás confirmación en minutos</small>
+</button>
+
+<div class="footer">
+  Tinto Y Retrato · Café de origen · Líbano, Tolima<br>
+  Hecho con precio justo al productor
+</div>
+
+</div>
+
+<script>
+const PRODUCTS = {
+  "cafe-500g": { name:"Café 1 lb", price:55000 },
+  "cafe-250g": { name:"Café ½ lb", price:29000 },
+  "mug":       { name:"Taza con foto",   price:28000 },
+  "retablo":   { name:"Retablo con foto",price:100000 },
+  "calendario":{ name:"Calendario",      price:25000 },
+  "posavasos": { name:"Posavasos",       price:12000 }
+};
+
+let selectedBase = null;
+let selectedAddons = {};
+let addonQtys = {};
+
+function selectBase(id) {
+  selectedBase = id;
+  document.querySelectorAll('#baseOpts .opt').forEach(o => o.classList.remove('selected'));
+  document.querySelector(`#baseOpts .opt[data-id="${id}"]`).classList.add('selected');
+  updateSum();
+}
+
+function toggleAddon(id) {
+  if (!addonQtys[id]) addonQtys[id] = 1;
+  if (!selectedAddons[id]) {
+    selectedAddons[id] = true;
+    document.querySelector(`#addonOpts .opt[data-id="${id}"]`).classList.add('selected');
+  } else {
+    selectedAddons[id] = !selectedAddons[id];
+    document.querySelector(`#addonOpts .opt[data-id="${id}"]`).classList.toggle('selected');
+  }
+  renderAddonQtys();
+  updateSum();
+}
+
+function renderAddonQtys() {
+  let html = '';
+  for (let id of Object.keys(selectedAddons)) {
+    if (!selectedAddons[id]) continue;
+    html += `<div class="qty" style="display:flex;justify-content:space-between;align-items:center">
+      <span>${PRODUCTS[id].name}</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button onclick="chgQty('${id}',-1)">−</button>
+        <span id="qty_${id}">${addonQtys[id]||1}</span>
+        <button onclick="chgQty('${id}',1)">+</button>
+      </div>
+    </div>`;
+  }
+  document.getElementById('addonQtys').innerHTML = html;
+}
+
+function chgQty(id, delta) {
+  addonQtys[id] = Math.max(1, (addonQtys[id]||1) + delta);
+  document.getElementById(`qty_${id}`).textContent = addonQtys[id];
+  updateSum();
+}
+
+function updateSum() {
+  let total = 0;
+  let baseText = '—';
+  if (selectedBase) {
+    total += PRODUCTS[selectedBase].price;
+    baseText = PRODUCTS[selectedBase].name;
+  }
+  document.getElementById('sumBase').textContent = baseText;
+
+  let addonLines = [];
+  for (let id of Object.keys(selectedAddons)) {
+    if (!selectedAddons[id]) continue;
+    let q = addonQtys[id]||1;
+    let subtotal = PRODUCTS[id].price * q;
+    total += subtotal;
+    addonLines.push(`${PRODUCTS[id].name} ×${q}`);
+  }
+  document.getElementById('sumAddons').textContent = addonLines.join(', ') || '—';
+  document.getElementById('sumTotal').textContent = '$' + total.toLocaleString('es-CO');
+}
+
+function sendOrder() {
+  let lines = [];
+  if (selectedBase) {
+    let grind = document.getElementById('grind').value;
+    lines.push(`- ${PRODUCTS[selectedBase].name} (${grind})`);
+  }
+  for (let id of Object.keys(selectedAddons)) {
+    if (!selectedAddons[id]) continue;
+    let q = addonQtys[id]||1;
+    lines.push(`+ ${PRODUCTS[id].name} x${q}`);
+  }
+  let photo = document.getElementById('photoNote').value.trim();
+  if (photo) lines.push(`+ Foto: ${photo}`);
+  let name = document.getElementById('name').value.trim();
+  let addr = document.getElementById('address').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+
+  let msg = `Hola! Quiero hacer un pedido:\n${lines.join('\n')}\n\nTotal estimado: $${total().toLocaleString('es-CO')}`;
+  if (name) msg += `\nNombre: ${name}`;
+  if (addr) msg += `\nDireccion: ${addr}`;
+  if (phone) msg += `\nTelefono: ${phone}`;
+
+  let url = 'https://wa.me/573008476048?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+}
+
+function total() {
+  let t = 0;
+  if (selectedBase) t += PRODUCTS[selectedBase].price;
+  for (let id of Object.keys(selectedAddons))
+    if (selectedAddons[id]) t += PRODUCTS[id].price * (addonQtys[id]||1);
+  return t;
+}
+</script>
+</body>
+</html>
