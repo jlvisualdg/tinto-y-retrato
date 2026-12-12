@@ -253,21 +253,37 @@
     padding: 2px 10px;
     letter-spacing: 0.5px;
   }
-  .tier.best {
-    border-color: var(--dark);
-    border-style: double;
+  /* ── ALBUM HIGHLIGHT ── */
+  .tier.album {
+    border-color: var(--terra);
+    border-width: 3px;
+    background: #fff6e8;
   }
-  .tier.best .best-tag {
+  .tier.album .album-tag {
     position: absolute;
-    top: -8px;
-    left: 16px;
-    background: var(--dark);
-    color: var(--cream);
-    font-size: 0.6em;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--terra);
+    color: #fff;
+    font-size: 0.62em;
     font-weight: 700;
     letter-spacing: 1px;
-    padding: 2px 10px;
+    padding: 3px 16px;
     text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tier.album.selected {
+    border-color: var(--dark);
+    background: var(--cream);
+  }
+  .tier.album .album-desc {
+    font-size: 0.75em;
+    color: var(--light);
+    margin-top: 6px;
+    line-height: 1.4;
+    border-top: 1px solid #e5d5b5;
+    padding-top: 6px;
   }
 
   /* ── Steps ── */
@@ -445,64 +461,43 @@
 
 <!-- ── PRICING TIERS ── -->
 <div class="pricing">
-  <h2>Entre más calendarios, más ahorras</h2>
-  <p class="sub">Escoge tu cantidad — el precio baja con cada unidad</p>
+  <h2>Elige tu calendario 2027</h2>
+  <p class="sub">1 calendario · 3+ con descuento · Álbum familiar premium</p>
   <div class="tiers" id="tierList">
 
-    <div class="tier" data-qty="1" onclick="selectTier(1)">
+    <div class="tier" data-id="single" onclick="selectTier('single')">
       <div class="row1">
         <span class="qty-label">1 calendario</span>
         <span class="per-unit">$25,000</span>
       </div>
       <div class="row2">
-        <span class="total-price"></span>
+        <span class="total-price">Una foto · 12 meses</span>
         <span></span>
       </div>
     </div>
 
-    <div class="tier" data-qty="2" onclick="selectTier(2)">
-      <div class="row1">
-        <span class="qty-label">2 calendarios <small>— para dos casas</small></span>
-        <span class="per-unit"><span class="strike">$25,000</span> $24,000</span>
-      </div>
-      <div class="row2">
-        <span class="total-price">Total: $48,000</span>
-        <span class="save-badge">Ahorras $2,000</span>
-      </div>
-    </div>
-
-    <div class="tier" data-qty="3" onclick="selectTier(3)">
+    <div class="tier" data-id="pack3" onclick="selectTier('pack3')">
       <div class="row1">
         <span class="qty-label">3 calendarios <small>— para los hijos</small></span>
-        <span class="per-unit"><span class="strike">$25,000</span> $22,000</span>
+        <span class="per-unit"><span class="strike">$25,000</span> $23,000</span>
       </div>
       <div class="row2">
-        <span class="total-price">Total: $66,000</span>
-        <span class="save-badge">Ahorras $9,000</span>
+        <span class="total-price">Total: $69,000</span>
+        <span class="save-badge">Ahorras $6,000</span>
       </div>
     </div>
 
-    <div class="tier best selected" data-qty="5" onclick="selectTier(5)">
-      <span class="best-tag">Más popular</span>
+    <div class="tier album selected" data-id="album" onclick="selectTier('album')">
+      <span class="album-tag">✨ Lo más especial</span>
       <div class="row1">
-        <span class="qty-label">5 calendarios <small>— toda la familia</small></span>
-        <span class="per-unit"><span class="strike">$25,000</span> $20,000</span>
+        <span class="qty-label">Álbum familiar</span>
+        <span class="per-unit">$89,000</span>
       </div>
       <div class="row2">
-        <span class="total-price">Total: $100,000</span>
-        <span class="save-badge">Ahorras $25,000</span>
+        <span class="total-price">12 meses · 12 fotos · un mes por hoja</span>
+        <span class="save-badge">Mejor valor</span>
       </div>
-    </div>
-
-    <div class="tier" data-qty="10" onclick="selectTier(10)">
-      <div class="row1">
-        <span class="qty-label">10 calendarios <small>— el álbum familiar</small></span>
-        <span class="per-unit"><span class="strike">$25,000</span> $18,000</span>
-      </div>
-      <div class="row2">
-        <span class="total-price">Total: $180,000</span>
-        <span class="save-badge">Ahorras $70,000</span>
-      </div>
+      <div class="album-desc">Cada mes una foto diferente restaurada. Doce recuerdos de su historia familiar, del enero al diciembre del 2027. Un libro que no se cierra.</div>
     </div>
 
   </div>
@@ -543,7 +538,7 @@
   </div>
 
   <div class="summary-box" id="summaryBox">
-    <div class="row"><span>Calendarios</span><span id="sumQty">5 × $20,000</span></div>
+    <div class="row"><span>Producto</span><span id="sumName">Álbum familiar</span></div>
     <div class="row"><span>Restauración de foto</span><span>GRATIS</span></div>
     <div class="row total"><span>Total</span><span id="sumTotal">$100,000</span></div>
   </div>
@@ -563,38 +558,39 @@
 
 <script>
 const TIERS = {
-  1:  { unit: 25000, total: 25000,  save: 0,      label: "1 × $25,000" },
-  2:  { unit: 24000, total: 48000,  save: 2000,   label: "2 × $24,000" },
-  3:  { unit: 22000, total: 66000,  save: 9000,   label: "3 × $22,000" },
-  5:  { unit: 20000, total: 100000, save: 25000,  label: "5 × $20,000" },
-  10: { unit: 18000, total: 180000, save: 70000,  label: "10 × $18,000" }
+  "single": { unit: 25000, total: 25000,  save: 0,      label: "1 calendario",          desc: "Una foto · 12 meses" },
+  "pack3":  { unit: 23000, total: 69000,  save: 6000,   label: "3 calendarios",         desc: "Total: $69,000 · Ahorras $6,000" },
+  "album":  { unit: 89000, total: 89000,  save: 0,      label: "Álbum familiar",        desc: "12 meses · 12 fotos · Un mes por hoja" }
 };
 
-let selectedQty = 5;
+let selectedTier = "album";
 
-function selectTier(qty) {
-  selectedQty = qty;
+function selectTier(id) {
+  selectedTier = id;
   document.querySelectorAll('.tier').forEach(t => t.classList.remove('selected'));
-  document.querySelector(`.tier[data-qty="${qty}"]`).classList.add('selected');
+  document.querySelector(`.tier[data-id="${id}"]`).classList.add('selected');
   updateSummary();
 }
 
 function updateSummary() {
-  const t = TIERS[selectedQty];
-  document.getElementById('sumQty').textContent = t.label;
+  const t = TIERS[selectedTier];
+  const name = selectedTier === "album" ? "Álbum familiar" : t.label;
+  document.getElementById('sumName').textContent = name;
   document.getElementById('sumTotal').textContent = '$' + t.total.toLocaleString('es-CO');
 }
 
 function sendOrder() {
-  const t = TIERS[selectedQty];
+  const t = TIERS[selectedTier];
   const photo = document.getElementById('photoNote').value.trim();
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
   const addr = document.getElementById('address').value.trim();
 
-  let msg = `🎄 Hola! Quiero pedir calendarios personalizados:\n- ${selectedQty} calendarios 2027`;
-  if (photo) msg += `\n- Foto: ${photo}`;
-  msg += `\n\nTotal: $${t.total.toLocaleString('es-CO')} (ahorro: $${t.save.toLocaleString('es-CO')})`;
+  const tierName = selectedTier === "album" ? "Álbum familiar (12 meses, 12 fotos)" : t.label;
+
+  let msg = `🎄 Hola! Quiero pedir:\n- ${tierName} — $${t.total.toLocaleString('es-CO')}`;
+  if (photo) msg += `\n- Foto(s): ${photo}`;
+  if (selectedTier === "pack3") msg += `\n\n(ahorro: $${t.save.toLocaleString('es-CO')})`;
   if (name) msg += `\nNombre: ${name}`;
   if (addr) msg += `\nDirección: ${addr}`;
   if (phone) msg += `\nTeléfono: ${phone}`;
