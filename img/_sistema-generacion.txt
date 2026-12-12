@@ -1,0 +1,183 @@
+# Sistema de Generación de Imágenes — Tinto y Retrato
+
+**Fecha:** 12 de diciembre de 2026  
+**Modelo principal:** `google/gemini-2.5-flash-image` (OpenRouter)  
+**Alternativa:** `google/gemini-3.1-flash-image-preview`  
+**Costo por generación:** ~$0.04 USD / imagen
+
+---
+
+## 1. Problema actual
+
+No hay un flujo estructurado. Cada generación usa prompts distintos, modelos variables, y no hay consistencia entre las imágenes del mismo producto. Esto genera:
+- Fotos inconsistentes entre sí (diferentes fotos de familia en cada etiqueta)
+- Composiciones que no mantienen el diseño aprobado
+- Múltiples regeneraciones porque el prompt no especifica lo mismo cada vez
+- Pérdida de tiempo y dinero
+
+---
+
+## 2. Assets existentes (mapeo completo)
+
+### En el repo live (`/root/tinto-y-retrato-live/img/`)
+
+| Archivo | Qué es | Estado |
+|---------|--------|--------|
+| `logo.png` | Logo woodcut abuela aprobado | ✅ Aprobado |
+| `combo-hero.png` | Hero principal — combo bolsa + calendario con foto familiar | ✅ Nueva versión con foto de familia |
+| `cafe-1lb-v2.png` | Bolsa 1 lb generada con Gemini — misma familia en etiqueta | ⚠️ Por aprobar |
+| `cafe-250g-v2.png` | Bolsa 250g generada con Gemini — misma familia en etiqueta | ⚠️ Por aprobar |
+| `producto-calendario.png` | Foto del calendario que mandó Julián | ✅ Aprobada |
+| `calendario.png` | Calendario genérico (viejo) | ❌ Reemplazar |
+| `hero-recuerdo.png` | Hero escena (la que mandó Julián) | ✅ Aprobada |
+| `hero-calidad.png` | Hero café (la que mandó Julián) | ✅ Aprobada |
+| `cafe-500g.png` | Bolsa 1 lb vieja (sin etiqueta aprobada) | ❌ Obsoleta |
+| `cafe-250g.png` | Bolsa 250g vieja (sin etiqueta aprobada) | ❌ Obsoleta |
+
+### En el workspace (`/root/OP-Workspace/ventures/side-hustles/tinto-y-retrato/`)
+
+| Carpeta | Contenido |
+|---------|-----------|
+| `demo/mockups/` | 31 mockups históricos de bolsas, etiquetas y combos |
+| `demo/mockups/base_sin_roasted.png` | Base limpia de bolsa negra sin texto — **debe usarse como punto de partida** |
+| `demo/mockups/1lb_con_etiqueta_foto1.png` | Bolsa 1 lb con etiqueta y foto 1 (aprobada en su momento) |
+| `demo/mockups/1lb_final_nueva_senora.png` | Bolsa 1 lb con nueva foto de señora |
+| `demo/mockups/combo-calendario-bolsa_v2.png` | Combo calendario+bolsa (aprobado el 3 dic) |
+| `demo/mockups/bag_con_etiqueta_v1.png` | Bolsa con etiqueta v1 (landscape, sin personas) |
+| `demo/mockups/producto_media_v2.png` | Bolsa 250g landscape — la única para ese tamaño |
+| `demo/stories/approved/` | 3 imágenes aprobadas de la campaña stories |
+| `demo/stories/homenaje/` | 21 imágenes de la campaña homenaje (escenas familiares navideñas) |
+| `assets/brand/logo-tinto-approved.png` | Logo woodcut abuela — fuente canónica |
+
+---
+
+## 3. Tipos de imágenes que necesitamos
+
+### Tipo A: Hero principal (combo producto)
+**Propósito:** Mostrar el producto completo que se vende — bolsa con etiqueta + calendario.
+
+**Prompt base:**
+```
+Generate a product photo of a BLACK coffee bag (1 LB / 500g) on a light wood table next to a calendar. 
+The bag has a small woodcut-style label (~15% of bag front) with [FOTO FAMILIAR]. 
+The calendar has the SAME photo. 
+Label says "Tinto & Retrato" at top. Photo inside = FULL COLOR.
+Bottom text: "Nuestras memorias son un dulce regalo" in handwriting.
+Product photography style. NO watermark.
+```
+
+**Imagen actual:** `combo-hero.png` (582x590) — esta es la que Julián aprobó.
+
+### Tipo B: Bolsa de café individual (para selector de tamaño)
+**Propósito:** Mostrar cada tamaño de café con su etiqueta, para que el usuario elija.
+
+**Prompt base para 1 lb:**
+```
+Generate a product photo of a BLACK coffee bag (1 LB / 500g) standing alone on a light wood table.
+Small woodcut-style label (~15% of bag front) with [FOTO FAMILIAR].
+Label: "Tinto & Retrato". Photo inside = FULL COLOR.
+Bottom: "Nuestras memorias son un dulce regalo" in handwriting.
+Bag shows "1 lb" clearly. Product photography. NO watermark.
+```
+
+**Prompt base para ½ lb (250g):**
+```
+Generate a product photo of a SMALLER BLACK coffee bag (1/2 LB / 250g) standing alone on a light wood table.
+Small woodcut-style label (~15% of bag front) with [SAME FOTO FAMILIAR].
+Label: "Tinto & Retrato". Photo inside = FULL COLOR.
+Bottom: "Nuestras memorias son un dulce regalo" in handwriting.
+Bag shows "1/2 lb" or "250g" clearly. Product photography. NO watermark.
+```
+
+**Problema actual:** Cada generación produce un diseño de etiqueta diferente (marco, tamaño, sombra distintos). Para mantener consistencia entre tamaños, lo ideal es usar una imagen de referencia de la etiqueta ya aprobada y solo reemplazar la foto.
+
+### Tipo C: Escenas familiares (para hero alternativo)
+**Propósito:** Mostrar el contexto emocional — la familia reunida, la abuela, el tinto de media noche.
+
+Ya existen 21 imágenes de la campaña homenaje y 3 aprobadas. **No se generan nuevas** — se seleccionan de las existentes.
+
+### Tipo D: Etiqueta close-up (para selector de café)
+**Propósito:** Mostrar solo el label/etiqueta con la foto, para consistencia visual.
+
+No se ha generado ninguna aún. Alternativa a la bolsa entera.
+
+---
+
+## 4. Estructura lógica del flujo de generación
+
+Actualmente el flujo es:
+
+1. Julián envía una imagen de referencia (familia, escena, o producto)
+2. Se usa como referencia visual en Gemini
+3. Se genera una nueva imagen combinando esa referencia con un prompt
+4. Se muestra el resultado
+5. Julián da feedback
+6. Se regenera
+
+**El problema:** Cada paso 3 es una caja negra. Gemini reinventa el diseño de la etiqueta, la iluminación, el marco, la sombra, etc. Nunca hay dos generaciones iguales.
+
+**Solución propuesta:** 
+
+### Flujo corregido:
+
+1. **Tener una imagen de referencia de la etiqueta APROBADA** guardada como canónica
+2. Para cada nuevo pedido/cliente: **solo se reemplaza la foto DENTRO de la etiqueta** (2-image approach)
+3. La etiqueta canónica (marco, texto, tamaño, sombra) **nunca se regenera**
+4. La bolsa base (sin texto) se mantiene igual siempre
+5. El calendario se genera aparte con la misma foto
+
+---
+
+## 5. Modelos y estilos
+
+| Modelo | Lo que hace bien | Lo que hace mal |
+|--------|-----------------|-----------------|
+| `gemini-2.5-flash-image` | Generación rápida (~8s), buena calidad | Cambia el diseño de la etiqueta en cada generación, tiende a sepia |
+| `gemini-3.1-flash-image-preview` | Similar calidad, a veces mejor fidelidad | Más lento, mismo problema de consistencia |
+
+**Estilo visual aprobado (brand-guide.md):**
+- Fondo crema/beige para la página
+- Bolsa de café negra mate
+- Etiqueta estilo woodcut / grabado en madera — tinta café oscuro sobre papel kraft
+- Foto dentro de la etiqueta: A COLOR COMPLETO (nunca sepia, nunca blanco y negro)
+- La etiqueta cubre ~15-20% del frente de la bolsa
+- Texto en la parte inferior de la etiqueta en caligrafía: "Nuestras memorias son un dulce regalo"
+- Logo de Tinto y Retrato en la parte superior de la etiqueta
+
+---
+
+## 6. Recomendación para generar imágenes consistentes
+
+**Problema raíz:** Cada generación de Gemini produce un diseño de etiqueta diferente.
+
+**Solución en 3 pasos:**
+
+1. **Elegir UNA imagen de etiqueta canónica** de las ya existentes (ej: del mockup aprobado `1lb_con_etiqueta_foto1.png`)
+2. **Editar la foto dentro de la etiqueta** usando Gemini con 2 imágenes: etiqueta canónica + nueva foto. Prompt: "Solo cambia el rostro/foto dentro de la etiqueta. Mantén TODO lo demás exactamente igual."
+3. **Pegar la etiqueta editada sobre la bolsa base** usando Gemini con 2 imágenes: bolsa base + etiqueta editada. Prompt: "Pega esta etiqueta sobre esta bolsa. Mantén la bolsa exactamente igual."
+
+Este flujo de 3 pasos con **2 imágenes por paso** produce resultados consistentes porque:
+- La etiqueta canónica nunca se regenera
+- La bolsa base nunca se regenera
+- Solo la foto dentro de la etiqueta cambia
+- El calendario usa el mismo reemplazo de foto
+
+---
+
+## 7. Costo acumulado estimado
+
+12 generaciones de prueba hoy: ~$0.50 USD
+Cada generación nueva: ~$0.04 USD
+**Total gastado hoy en imágenes:** ~$0.50
+
+---
+
+## 8. Acción inmediata propuesta
+
+1. **Definir la etiqueta canónica** de una vez (cuál de los mockups existentes es la base)
+2. **Definir la bolsa base** (base_sin_roasted.png o similar)
+3. **Elegir la foto de familia** que irá en todas las etiquetas y calendarios
+4. **Usar el flujo de 3 pasos con 2 imágenes** cada uno para generar todas las variantes consistentes
+5. **No regenerar la etiqueta completa** nunca más
+
+¿Apruebas esta estructura? Si sí, dime cuál etiqueta canónica usar y cuál foto de familia, y genero todo el set completo de una sola vez.
