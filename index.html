@@ -5,531 +5,234 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calendario inolvidable 2027 · Tinto y Retrato · El regalo del 24</title>
 <style>
-  :root {
-    --dark:  #3A2211;
-    --light: #8B6F4E;
-    --cream: #F5EDE0;
-    --white: #FAFAF6;
-    --terra: #C75B39;
-    --green: #4A7C59;
-  }
+  :root { --dark:#3A2211; --light:#8B6F4E; --cream:#F5EDE0; --white:#FAFAF6; --terra:#C75B39; --green:#4A7C59; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: var(--cream);
-    color: var(--dark);
-    line-height: 1.6;
-  }
+  body { font-family:Georgia,'Times New Roman',serif; background:var(--cream); color:var(--dark); line-height:1.5; }
+  .container { max-width:700px; margin:0 auto; }
 
-  .container { max-width: 700px; margin:0 auto; }
+  /* HERO */
+  .hero { background:var(--cream); text-align:center; padding:32px 24px 24px; border-bottom:3px solid var(--dark); }
+  .hero .logo-wrap { max-width:420px; margin:0 auto 12px; }
+  .hero .logo-wrap img { width:100%; height:auto; display:block; }
+  .hero .seal { display:inline-block; border:2px solid var(--dark); color:var(--dark); padding:4px 18px; font-size:0.7em; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+  .hero h1 { font-size:1.9em; line-height:1.15; color:var(--dark); }
+  .hero h1 span { color:var(--terra); }
+  .hero p.sub { font-size:0.9em; color:var(--light); margin:6px 0 0; font-style:italic; }
 
-  /* ── HERO ── */
-  .hero {
-    background: var(--cream);
-    text-align: center;
-    padding: 36px 24px 28px;
-    border-bottom: 3px solid var(--dark);
-  }
-  .hero .logo-wrap {
-    max-width: 440px;
-    margin: 0 auto 14px;
-  }
-  .hero .logo-wrap img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .hero .seal {
-    display: inline-block;
-    border: 2px solid var(--dark);
-    color: var(--dark);
-    padding: 4px 20px;
-    font-size: 0.72em;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .hero h1 {
-    font-size: 2em;
-    line-height: 1.15;
-    letter-spacing: 0.5px;
-    color: var(--dark);
-  }
-  .hero h1 span { color: var(--terra); }
-  .hero p.sub {
-    font-size: 0.95em;
-    color: var(--light);
-    margin: 8px 0 0;
-    font-style: italic;
-  }
+  /* HERO FULL */
+  .hero-full { width:100%; }
+  .hero-full img { width:100%; height:auto; display:block; }
+  .hero-full .caption { padding:12px 24px 16px; text-align:center; background:var(--white); border-bottom:6px double var(--cream); }
+  .hero-full .caption h2 { font-size:1em; color:var(--dark); }
+  .hero-full .caption p { font-size:0.82em; color:var(--light); margin:2px 0 0; }
 
-  /* ── SINGLE FULL-WIDTH HERO IMAGE ── */
-  .hero-full {
-    width: 100%;
-  }
-  .hero-full img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .hero-full .caption {
-    padding: 16px 24px 20px;
-    text-align: center;
-    background: var(--white);
-    border-bottom: 6px double var(--cream);
-  }
-  .hero-full .caption h2 {
-    font-size: 1.1em;
-    color: var(--dark);
-    margin-bottom: 3px;
-  }
-  .hero-full .caption p {
-    font-size: 0.88em;
-    color: var(--light);
-    max-width: 480px;
-    margin: 0 auto;
-  }
+  /* DIVIDER */
+  .brand-divider { text-align:center; padding:22px 24px 16px; background:var(--cream); }
+  .brand-divider h2 { font-size:1.1em; color:var(--dark); }
+  .brand-divider .sub { font-size:0.82em; color:var(--light); margin:4px auto 0; max-width:400px; }
+  .brand-divider .line { width:40px; height:2px; background:var(--terra); margin:8px auto 0; }
 
-  /* ── BRAND DIVIDER ── */
-  .brand-divider {
-    text-align: center;
-    padding: 28px 24px 20px;
-    background: var(--cream);
-  }
-  .brand-divider h2 {
-    font-size: 1.2em;
-    color: var(--dark);
-    letter-spacing: 0.5px;
-  }
-  .brand-divider .sub {
-    font-size: 0.88em;
-    color: var(--light);
-    margin-top: 4px;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .brand-divider .line {
-    width: 50px;
-    height: 2px;
-    background: var(--terra);
-    margin: 10px auto 0;
-  }
+  /* TWO-COLUMN GRID */
+  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; width:100%; border-bottom:6px double var(--cream); }
+  .hero-grid .hero-img { width:100%; position:relative; }
+  .hero-grid .hero-img img { width:100%; height:auto; display:block; }
+  .hero-grid .hero-img .label { position:absolute; bottom:0; left:0; right:0; background:rgba(250,250,246,0.92); padding:8px 10px; text-align:center; }
+  .hero-grid .hero-img .label h3 { font-size:0.72em; color:var(--dark); margin:0; line-height:1.2; }
+  .hero-grid .hero-img .label p { font-size:0.6em; color:var(--light); margin:2px 0 0; line-height:1.2; }
 
-  /* ── TWO-COLUMN PHOTO GRID ── */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    width: 100%;
-    border-bottom: 6px double var(--cream);
-  }
-  .hero-grid .hero-img {
-    width: 100%;
-    position: relative;
-  }
-  .hero-grid .hero-img img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .hero-grid .hero-img .label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(250,250,246,0.92);
-    padding: 10px 12px;
-    text-align: center;
-  }
-  .hero-grid .hero-img .label h3 {
-    font-size: 0.78em;
-    color: var(--dark);
-    margin: 0;
-    line-height: 1.3;
-  }
-  .hero-grid .hero-img .label p {
-    font-size: 0.65em;
-    color: var(--light);
-    margin: 2px 0 0;
-    line-height: 1.2;
-  }
+  /* PRICING */
+  .pricing { padding:24px 16px 8px; text-align:center; }
+  .pricing h2 { font-size:1.25em; color:var(--dark); margin-bottom:2px; }
+  .pricing .sub { font-size:0.82em; color:var(--light); margin-bottom:16px; }
+  .tiers { display:flex; flex-direction:column; gap:8px; max-width:400px; margin:0 auto; }
+  .tier { width:100%; border:2px solid #d5c5ad; background:var(--white); padding:12px 16px; cursor:pointer; text-align:left; position:relative; }
+  .tier:hover { border-color:var(--light); }
+  .tier.selected { border-color:var(--dark); background:var(--cream); border-width:3px; }
+  .tier.selected::after { content:'\2713'; position:absolute; top:8px; right:10px; color:var(--dark); font-size:1em; font-weight:700; }
+  .tier .row1 { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tier .qty-label { font-weight:700; font-size:0.92em; color:var(--dark); }
+  .tier .qty-label small { font-weight:400; font-size:0.72em; color:var(--light); }
+  .tier .per-unit { font-size:1.05em; font-weight:700; color:var(--dark); }
+  .tier .per-unit .strike { text-decoration:line-through; color:#bbb; font-weight:400; font-size:0.72em; margin-right:3px; }
+  .tier .row2 { display:flex; align-items:center; justify-content:space-between; margin-top:3px; }
+  .tier .total-price { font-size:0.8em; color:var(--light); }
+  .tier .save-badge { display:inline-block; background:var(--green); color:#fff; font-size:0.7em; font-weight:700; padding:1px 8px; letter-spacing:0.5px; }
+  .tier.best { border-color:var(--dark); border-style:double; background:#fff6e8; }
+  .tier.best .best-tag { position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:var(--dark); color:var(--cream); font-size:0.6em; font-weight:700; letter-spacing:1px; padding:2px 14px; text-transform:uppercase; white-space:nowrap; }
 
-  /* ── PRICING TIERS ── */
-  .pricing {
-    padding: 28px 16px 8px;
-    text-align: center;
-  }
-  .pricing h2 {
-    font-size: 1.35em;
-    color: var(--dark);
-    margin-bottom: 4px;
-  }
-  .pricing .sub {
-    font-size: 0.88em;
-    color: var(--light);
-    margin-bottom: 20px;
-  }
+  /* COFFEE OPTIONS */
+  .coffee-section { padding:8px 16px 4px; max-width:400px; margin:0 auto; }
+  .coffee-section h3 { font-size:1em; color:var(--dark); margin-bottom:2px; text-align:center; }
+  .coffee-section .sub { font-size:0.78em; color:var(--light); margin-bottom:10px; text-align:center; }
+  .coffee-opts { display:flex; gap:8px; flex-wrap:wrap; }
+  .coffee-opt { flex:1 1 48%; border:2px solid #d5c5ad; background:var(--white); padding:10px 12px; cursor:pointer; text-align:left; position:relative; }
+  .coffee-opt:hover { border-color:var(--light); }
+  .coffee-opt.selected { border-color:var(--dark); background:var(--cream); border-width:3px; }
+  .coffee-opt.selected::after { content:'\2713'; position:absolute; top:6px; right:8px; color:var(--dark); font-size:0.9em; font-weight:700; }
+  .coffee-opt .name { font-weight:700; font-size:0.88em; color:var(--dark); }
+  .coffee-opt .price { color:var(--terra); font-weight:700; font-size:0.95em; }
+  .coffee-opt .desc { font-size:0.72em; color:var(--light); margin-top:1px; }
 
-  .tiers {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 420px;
-    margin: 0 auto;
-  }
+  /* STEPS */
+  .steps-section { padding:20px 16px 4px; text-align:center; }
+  .steps-section h2 { font-size:1.05em; color:var(--dark); margin-bottom:10px; }
+  .steps-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:400px; margin:0 auto; }
+  .step-box { flex:1 1 110px; text-align:center; padding:8px 6px; border:1px solid #d5c5ad; background:var(--white); }
+  .step-box .num { font-size:1.1em; font-weight:700; color:var(--terra); }
+  .step-box .desc { font-size:0.7em; color:var(--dark); margin-top:2px; }
 
-  .tier {
-    display: block;
-    width: 100%;
-    border: 2px solid #d5c5ad;
-    background: var(--white);
-    padding: 14px 16px;
-    cursor: pointer;
-    transition: 0.15s;
-    text-align: left;
-    position: relative;
-  }
-  .tier:hover { border-color: var(--light); }
-  .tier.selected {
-    border-color: var(--dark);
-    background: var(--cream);
-    border-width: 3px;
-  }
-  .tier.selected::after {
-    content:'\2713';
-    position: absolute;
-    top: 10px; right: 12px;
-    color: var(--dark);
-    font-size: 1.1em;
-    font-weight: 700;
-  }
-
-  .tier .row1 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .tier .qty-label {
-    font-weight: 700;
-    font-size: 1em;
-    color: var(--dark);
-  }
-  .tier .qty-label small {
-    font-weight: 400;
-    font-size: 0.75em;
-    color: var(--light);
-  }
-  .tier .per-unit {
-    font-size: 1.15em;
-    font-weight: 700;
-    color: var(--dark);
-  }
-  .tier .per-unit .strike {
-    text-decoration: line-through;
-    color: #bbb;
-    font-weight: 400;
-    font-size: 0.75em;
-    margin-right: 4px;
-  }
-  .tier .row2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 4px;
-  }
-  .tier .total-price {
-    font-size: 0.85em;
-    color: var(--light);
-  }
-  .tier .save-badge {
-    display: inline-block;
-    background: var(--green);
-    color: #fff;
-    font-size: 0.72em;
-    font-weight: 700;
-    padding: 2px 10px;
-    letter-spacing: 0.5px;
-  }
-  /* ── ALBUM HIGHLIGHT ── */
-  .tier.album {
-    border-color: var(--terra);
-    border-width: 3px;
-    background: #fff6e8;
-  }
-  .tier.album .album-tag {
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--terra);
-    color: #fff;
-    font-size: 0.62em;
-    font-weight: 700;
-    letter-spacing: 1px;
-    padding: 3px 16px;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .tier.album.selected {
-    border-color: var(--dark);
-    background: var(--cream);
-  }
-  .tier.album .album-desc {
-    font-size: 0.75em;
-    color: var(--light);
-    margin-top: 6px;
-    line-height: 1.4;
-    border-top: 1px solid #e5d5b5;
-    padding-top: 6px;
-  }
-
-  /* ── Steps ── */
-  .steps-section {
-    padding: 24px 16px 8px;
-    text-align: center;
-  }
-  .steps-section h2 {
-    font-size: 1.1em;
-    color: var(--dark);
-    margin-bottom: 12px;
-  }
-  .steps-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-  .step-box {
-    flex: 1 1 120px;
-    text-align: center;
-    padding: 10px 8px;
-    border: 1px solid #d5c5ad;
-    background: var(--white);
-  }
-  .step-box .num {
-    font-size: 1.2em;
-    font-weight: 700;
-    color: var(--terra);
-  }
-  .step-box .desc {
-    font-size: 0.75em;
-    color: var(--dark);
-    margin-top: 2px;
-  }
-
-  /* ── FORM ── */
-  .form-section {
-    border-top: 3px solid var(--dark);
-    padding: 24px 16px;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-  .form-section h2 {
-    font-size: 1.05em;
-    color: var(--dark);
-    margin-bottom: 14px;
-    text-align: center;
-  }
-
-  .field { margin:10px 0; }
-  .field label {
-    display: block;
-    font-weight: 600;
-    font-size: 0.78em;
-    color: var(--light);
-    margin-bottom: 3px;
-  }
-  .field input, .field textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ccc;
-    font-family: inherit;
-    font-size: 0.95em;
-    background: var(--white);
-  }
-  .field textarea { min-height: 55px; }
-
-  .summary-box {
-    border: 2px solid var(--dark);
-    padding: 12px 14px;
-    margin: 14px 0;
-    background: var(--cream);
-  }
-  .summary-box .row {
-    display: flex;
-    justify-content: space-between;
-    padding: 2px 0;
-    font-size: 0.85em;
-  }
-  .summary-box .total {
-    font-size: 1.15em;
-    font-weight: 700;
-    color: var(--dark);
-    border-top: 2px solid var(--dark);
-    padding-top: 5px;
-    margin-top: 5px;
-  }
-
-  .cta {
-    display: block;
-    width: 100%;
-    padding: 15px;
-    background: var(--terra);
-    color: #fff;
-    border: none;
-    font-size: 1.05em;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-  }
-  .cta:hover { background: #b8532a; }
-  .cta small {
-    display: block;
-    font-size: 0.62em;
-    opacity: 0.85;
-    margin-top: 3px;
-    font-weight: 400;
-  }
-
-  .footer {
-    text-align: center;
-    padding: 24px 24px;
-    color: var(--light);
-    font-size: 0.75em;
-    border-top: 1px solid #d5c5ad;
-    margin-top: 24px;
-  }
+  /* FORM */
+  .form-section { padding:20px 16px; max-width:420px; margin:0 auto; }
+  .form-section h2 { font-size:1em; color:var(--dark); margin-bottom:12px; text-align:center; }
+  .field { margin:8px 0; }
+  .field label { display:block; font-weight:600; font-size:0.75em; color:var(--light); margin-bottom:2px; }
+  .field input, .field textarea, .field select { width:100%; padding:8px 10px; border:1px solid #ccc; font-family:inherit; font-size:0.9em; background:var(--white); }
+  .field textarea { min-height:50px; }
+  .summary-box { border:2px solid var(--dark); padding:10px 14px; margin:12px 0; background:var(--cream); }
+  .summary-box .row { display:flex; justify-content:space-between; padding:2px 0; font-size:0.82em; }
+  .summary-box .total { font-size:1.1em; font-weight:700; color:var(--dark); border-top:2px solid var(--dark); padding-top:4px; margin-top:4px; }
+  .cta { display:block; width:100%; padding:14px; background:var(--terra); color:#fff; border:none; font-size:1em; font-weight:700; cursor:pointer; text-align:center; }
+  .cta:hover { background:#b8532a; }
+  .cta small { display:block; font-size:0.6em; opacity:0.85; margin-top:2px; font-weight:400; }
+  .footer { text-align:center; padding:20px 24px; color:var(--light); font-size:0.72em; border-top:1px solid #d5c5ad; margin-top:20px; }
 
   @media(min-width:600px) {
-    .hero .logo-wrap { max-width: 520px; }
-    .hero h1 { font-size: 2.4em; }
-    .tier { padding: 16px 20px; }
+    .hero .logo-wrap { max-width:500px; }
+    .hero h1 { font-size:2.2em; }
+    .tier { padding:14px 18px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <div class="hero">
-  <div class="logo-wrap">
-    <img src="img/logo.png" alt="Tinto y Retrato">
-  </div>
+  <div class="logo-wrap"><img src="img/logo.png" alt="Tinto y Retrato"></div>
   <div class="seal">Navidad 2026</div>
   <h1>Una noche para <span>recordar</span></h1>
-  <p class="sub">365 días para vivirla. El regalo que hace inolvidable la noche del 24.</p>
+  <p class="sub">365 días para vivirla. El regalo de la noche del 24.</p>
 </div>
 
-<!-- ── FULL-WIDTH HERO IMAGE ── -->
+<!-- HERO IMAGE -->
 <div class="hero-full">
-  <img src="img/hero-recuerdo.png" alt="El recuerdo que se vive todo el año">
+  <img src="img/hero-recuerdo.png" alt="Calendario inolvidable 2027">
   <div class="caption">
-    <h2>El recuerdo que se vive todo el año</h2>
-    <p>Tu foto familiar restaurada e impresa en un calendario 2027. 365 días para recordar la noche del 24.</p>
+    <h2>Tu historia en un calendario. Doce meses. Una foto que lo cambia todo.</h2>
+    <p>Foto restaurada gratis · Impresa en tu calendario 2027 · Papel satinado</p>
   </div>
 </div>
 
-<!-- ── BRAND DIVIDER ── -->
+<!-- DIVIDER -->
 <div class="brand-divider">
-  <h2>Un calendario con historia.<br>Un café con origen.</h2>
-  <p class="sub">Cada foto restaurada guarda un momento irrepetible. Cada grano de café viene de una finca en Líbano, Tolima, pagado a precio justo al campesino que lo cultiva.</p>
+  <h2>Un calendario con historia. Un café con origen.</h2>
+  <p class="sub">Café de Líbano, Tolima. Precio justo al campesino.</p>
   <div class="line"></div>
 </div>
 
-<!-- ── TWO-COLUMN PHOTOS ── -->
+<!-- TWO-COLUMN -->
 <div class="hero-grid">
   <div class="hero-img">
-    <img src="img/hero-recuerdo.png" alt="El recuerdo que se vive todo el año">
-    <div class="label">
-      <h3>El recuerdo que se vive todo el año</h3>
-      <p>Tu foto restaurada en un calendario 2027</p>
+    <img src="img/hero-recuerdo.png" alt="Calendario inolvidable">
+   <div class="label">
+      <h3>Doce meses con tu foto</h3>
+      <p>Restauramos la que más quieras</p>
     </div>
   </div>
   <div class="hero-img">
-    <img src="img/hero-calidad.png" alt="Café de origen y momentos juntos">
+    <img src="img/hero-calidad.png" alt="Café de origen">
     <div class="label">
-      <h3>Café de origen y momentos juntos</h3>
-      <p>Líbano, Tolima · Precio justo al campesino</p>
+      <h3>Café de la finca a tu taza</h3>
+      <p>Líbano, Tolima · Precio justo</p>
     </div>
-  </div>
+ </div>
 </div>
 
-<!-- ── PRICING TIERS ── -->
+<!-- PRICING -->
 <div class="pricing">
-  <h2>Elige tu Calendario inolvidable 2027</h2>
-  <p class="sub">1 calendario · 3+ con descuento · Álbum familiar premium</p>
+ <h2>Calendario inolvidable 2027</h2>
+  <p class="sub">Elige tus calendarios y añade café de origen</p>
   <div class="tiers" id="tierList">
 
-    <div class="tier" data-id="single" onclick="selectTier('single')">
+  <div class="tier" data-id="single" onclick="selectTier('single')">
       <div class="row1">
         <span class="qty-label">1 calendario</span>
         <span class="per-unit">$25,000</span>
       </div>
       <div class="row2">
-        <span class="total-price">Una foto · 12 meses</span>
+        <span class="total-price">Precio regular</span>
         <span></span>
       </div>
     </div>
 
-    <div class="tier" data-id="pack3" onclick="selectTier('pack3')">
+    <div class="tier best selected" data-id="pack5" onclick="selectTier('pack5')">
+      <span class="best-tag">✨ Mejor valor</span>
       <div class="row1">
-        <span class="qty-label">3 calendarios <small>— para los hijos</small></span>
-        <span class="per-unit"><span class="strike">$25,000</span> $23,000</span>
+        <span class="qty-label">5 calendarios — toda la familia</span>
+        <span class="per-unit"><span class="strike">$25,000</span> $20,000</span>
       </div>
       <div class="row2">
-        <span class="total-price">Total: $69,000</span>
-        <span class="save-badge">Ahorras $6,000</span>
+        <span class="total-price">Total: $100,000</span>
+        <span class="save-badge">AHORRAS $25,000</span>
       </div>
-    </div>
-
-    <div class="tier album selected" data-id="album" onclick="selectTier('album')">
-      <span class="album-tag">✨ Lo más especial</span>
-      <div class="row1">
-        <span class="qty-label">Álbum familiar</span>
-        <span class="per-unit">$89,000</span>
-      </div>
-      <div class="row2">
-        <span class="total-price">12 meses · 12 fotos · un mes por hoja</span>
-        <span class="save-badge">Mejor valor</span>
-      </div>
-      <div class="album-desc">Cada mes una foto diferente restaurada. Doce recuerdos de su historia familiar, del enero al diciembre del 2027. Un libro que no se cierra.</div>
     </div>
 
   </div>
 </div>
 
-<!-- ── HOW IT WORKS ── -->
+<!-- COFFEE -->
+<div class="coffee-section">
+  <h3>Añade café de origen (opcional)</h3>
+ <p class="sub">Para que el tinto de media noche sea el mejor</p>
+  <div class="coffee-opts">
+
+   <div class="coffee-opt selected" data-id="none" onclick="selectCoffee('none')">
+     <div class="name">Sin café</div>
+      <div class="price">—</div>
+    </div>
+
+   <div class="coffee-opt" data-id="cafe-250g" onclick="selectCoffee('cafe-250g')">
+      <div class="name">Café ½ lb</div>
+      <div class="price">+$27,000</div>
+      <div class="desc">Líbano, Tolima · Grano o molido</div>
+    </div>
+
+    <div class="coffee-opt" data-id="cafe-500g" onclick="selectCoffee('cafe-500g')">
+      <div class="name">Café 1 lb</div>
+      <div class="price">+$48,000</div>
+      <div class="desc">Líbano, Tolima · Grano o molido</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- STEPS -->
 <div class="steps-section">
-  <h2>¿Cómo funciona?</h2>
+  <h2>Cómo funciona</h2>
   <div class="steps-row">
-    <div class="step-box"><div class="num">1</div><div class="desc">Nos mandas la foto familiar</div></div>
+    <div class="step-box"><div class="num">1</div><div class="desc">Mandas la foto familiar</div></div>
     <div class="step-box"><div class="num">2</div><div class="desc">La restauramos gratis en 24 h</div></div>
     <div class="step-box"><div class="num">3</div><div class="desc">La imprimimos en tu calendario</div></div>
   </div>
 </div>
 
-<!-- ── PRODUCT IMAGE ── -->
+<!-- PRODUCT IMAGE -->
 <div style="text-align:center;padding:0;width:100%">
   <img src="img/producto-calendario.png" alt="Calendario inolvidable 2027" style="width:100%;height:auto;display:block">
 </div>
 
-<!-- ── FORM ── -->
+<!-- FORM -->
 <div class="form-section" id="form">
   <h2>Pide tu café y calendario personalizado</h2>
 
   <div class="field">
-    <label>¿Para quién es y qué foto quieres usar?</label>
-    <textarea id="photoNote" rows="2" placeholder="Ej: Mi abuela con todos los nietos en la cena de Navidad..."></textarea>
+    <label>¿Para quién es y qué foto quieres?</label>
+    <textarea id="photoNote" rows="1" placeholder="Ej: Mi abuela con todos los nietos en Navidad..."></textarea>
   </div>
 
   <div class="field">
     <label>Nombre</label>
-    <input id="name" placeholder="Tu nombre">
+   <input id="name" placeholder="Tu nombre">
   </div>
 
   <div class="field">
@@ -543,14 +246,15 @@
   </div>
 
   <div class="summary-box" id="summaryBox">
-    <div class="row"><span>Producto</span><span id="sumName">Álbum familiar</span></div>
+    <div class="row"><span>Calendarios</span><span id="sumName">5 × $20,000</span></div>
+    <div class="row"><span>Café</span><span id="sumCoffee">—</span></div>
     <div class="row"><span>Restauración de foto</span><span>GRATIS</span></div>
     <div class="row total"><span>Total</span><span id="sumTotal">$100,000</span></div>
   </div>
 
   <button class="cta" onclick="sendOrder()">
     Enviar pedido por WhatsApp
-    <small>Coordinamos la foto, la restauramos gratis y te enviamos el link de pago</small>
+   <small>Te confirmamos, coordinamos la foto y te enviamos el link de pago</small>
   </button>
 </div>
 
@@ -563,39 +267,53 @@
 
 <script>
 const TIERS = {
-  "single": { unit: 25000, total: 25000,  save: 0,      label: "1 calendario",          desc: "Una foto · 12 meses" },
-  "pack3":  { unit: 23000, total: 69000,  save: 6000,   label: "3 calendarios",         desc: "Total: $69,000 · Ahorras $6,000" },
-  "album":  { unit: 89000, total: 89000,  save: 0,      label: "Álbum familiar",        desc: "12 meses · 12 fotos · Un mes por hoja" }
+  "single": { unit:25000, total:25000,  save:0,     label:"1 calendario" },
+  "pack5":  { unit:20000, total:100000, save:25000, label:"5 calendarios" }
+};
+const COFFEE = {
+  "none":      { price:0,     label:"Sin café" },
+  "cafe-250g": { price:27000, label:"Café ½ lb" },
+  "cafe-500g": { price:48000, label:"Café 1 lb" }
 };
 
-let selectedTier = "album";
+let selectedTier = "pack5";
+let selectedCoffee = "none";
 
 function selectTier(id) {
   selectedTier = id;
   document.querySelectorAll('.tier').forEach(t => t.classList.remove('selected'));
   document.querySelector(`.tier[data-id="${id}"]`).classList.add('selected');
-  updateSummary();
+  updateSum();
 }
 
-function updateSummary() {
+function selectCoffee(id) {
+  selectedCoffee = id;
+  document.querySelectorAll('.coffee-opt').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`.coffee-opt[data-id="${id}"]`).classList.add('selected');
+  updateSum();
+}
+
+function updateSum() {
   const t = TIERS[selectedTier];
-  const name = selectedTier === "album" ? "Álbum familiar" : t.label;
-  document.getElementById('sumName').textContent = name;
-  document.getElementById('sumTotal').textContent = '$' + t.total.toLocaleString('es-CO');
+  const c = COFFEE[selectedCoffee];
+  document.getElementById('sumName').textContent = t.label;
+  document.getElementById('sumCoffee').textContent = c.label;
+  document.getElementById('sumTotal').textContent = '$' + (t.total + c.price).toLocaleString('es-CO');
 }
 
 function sendOrder() {
   const t = TIERS[selectedTier];
+  const c = COFFEE[selectedCoffee];
   const photo = document.getElementById('photoNote').value.trim();
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
   const addr = document.getElementById('address').value.trim();
 
-  const tierName = selectedTier === "album" ? "Álbum familiar (12 meses, 12 fotos)" : t.label;
-
-  let msg = `🎄 Hola! Quiero pedir:\n- ${tierName} — $${t.total.toLocaleString('es-CO')}`;
-  if (photo) msg += `\n- Foto(s): ${photo}`;
-  if (selectedTier === "pack3") msg += `\n\n(ahorro: $${t.save.toLocaleString('es-CO')})`;
+  let msg = `🎄 Hola! Quiero pedir:\n- ${t.label}`;
+  if (selectedCoffee !== "none") msg += `\n- ${c.label}`;
+  if (photo) msg += `\n- Foto: ${photo}`;
+  msg += `\n\nTotal: $${(t.total + c.price).toLocaleString('es-CO')}`;
+  if (selectedTier === "pack5") msg += ` (ahorras $${t.save.toLocaleString('es-CO')})`;
   if (name) msg += `\nNombre: ${name}`;
   if (addr) msg += `\nDirección: ${addr}`;
   if (phone) msg += `\nTeléfono: ${phone}`;
