@@ -64,7 +64,60 @@
     font-style: italic;
   }
 
-  /* ── HERO TWO-COLUMN PHOTO GRID ── */
+  /* ── SINGLE FULL-WIDTH HERO IMAGE ── */
+  .hero-full {
+    width: 100%;
+  }
+  .hero-full img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .hero-full .caption {
+    padding: 16px 24px 20px;
+    text-align: center;
+    background: var(--white);
+    border-bottom: 6px double var(--cream);
+  }
+  .hero-full .caption h2 {
+    font-size: 1.1em;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+  .hero-full .caption p {
+    font-size: 0.88em;
+    color: var(--light);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── BRAND DIVIDER ── */
+  .brand-divider {
+    text-align: center;
+    padding: 28px 24px 20px;
+    background: var(--cream);
+  }
+  .brand-divider h2 {
+    font-size: 1.2em;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+  }
+  .brand-divider .sub {
+    font-size: 0.88em;
+    color: var(--light);
+    margin-top: 4px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .brand-divider .line {
+    width: 50px;
+    height: 2px;
+    background: var(--terra);
+    margin: 10px auto 0;
+  }
+
+  /* ── TWO-COLUMN PHOTO GRID ── */
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -356,7 +409,23 @@
   <p class="sub">365 días para vivirla. El regalo que hace inolvidable la noche del 24.</p>
 </div>
 
-<!-- ── TWO-COLUMN HERO PHOTOS ── -->
+<!-- ── FULL-WIDTH HERO IMAGE ── -->
+<div class="hero-full">
+  <img src="img/hero-recuerdo.png" alt="El recuerdo que se vive todo el año">
+  <div class="caption">
+    <h2>El recuerdo que se vive todo el año</h2>
+    <p>Tu foto familiar restaurada e impresa en un calendario 2027. 365 días para recordar la noche del 24.</p>
+  </div>
+</div>
+
+<!-- ── BRAND DIVIDER ── -->
+<div class="brand-divider">
+  <h2>Un calendario con historia.<br>Un café con origen.</h2>
+  <p class="sub">Cada foto restaurada guarda un momento irrepetible. Cada grano de café viene de una finca en Líbano, Tolima, pagado a precio justo al campesino que lo cultiva.</p>
+  <div class="line"></div>
+</div>
+
+<!-- ── TWO-COLUMN PHOTOS ── -->
 <div class="hero-grid">
   <div class="hero-img">
     <img src="img/hero-recuerdo.png" alt="El recuerdo que se vive todo el año">
