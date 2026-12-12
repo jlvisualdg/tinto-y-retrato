@@ -3,168 +3,427 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tinto y Retrato · Café de origen</title>
+<title>Calendario 2027 · Tinto y Retrato · El regalo del 24</title>
 <style>
   :root {
-    --cream: #F5EDE0;
-    --dark: #3A2211;
+    --dark:  #3A2211;
     --light: #8B6F4E;
-    --red: #CC2D45;
-    --terracotta: #C75B39;
+    --cream: #F5EDE0;
+    --white: #FAFAF6;
+    --terra: #C75B39;
     --green: #4A7C59;
+    --red:   #CC2D45;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, serif; background: var(--cream); color: var(--dark); line-height:1.5; }
-  .container { max-width: 720px; margin:0 auto; padding:16px; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: var(--cream); color: var(--dark); line-height:1.6; }
 
-  /* Header */
-  .header { text-align:center; padding:32px 16px; border-bottom:2px solid var(--red); margin-bottom:24px; }
-  .header h1 { font-size:2.2em; letter-spacing:2px; }
-  .header h1 span:last-child { color: var(--red); }
-  .header p { color:var(--light); font-size:0.9em; margin-top:8px; }
+  .container { max-width: 720px; margin:0 auto; padding:0; }
 
-  /* Card */
-  .card { background:#fff; border-radius:12px; padding:20px; margin:16px 0; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
-  .card h2 { font-size:1.1em; color:var(--dark); margin-bottom:12px; border-bottom:1px solid #eee; padding-bottom:8px; }
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+    padding: 48px 24px 36px;
+    position: relative;
+  }
+  .hero img.logo {
+    width: 64px;
+    margin-bottom: 16px;
+    opacity: 0.95;
+  }
+  .hero h1 {
+    font-size: 2.6em;
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+  .hero h1 span { color: var(--terra); }
+  .hero p.sub {
+    font-size: 1em;
+    color: var(--light);
+    margin: 12px 0 20px;
+    font-style: italic;
+  }
+  .hero .seal {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
 
-  /* Options grid */
+  /* ── STORY ── */
+  .story {
+    background: var(--white);
+    padding: 32px 24px;
+    text-align: center;
+    border-bottom: 2px solid var(--cream);
+  }
+  .story h2 {
+    font-size: 1.3em;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .story p {
+    font-size: 0.95em;
+    color: var(--light);
+    max-width: 520px;
+    margin: 0 auto 16px;
+  }
+  .story .scene {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .story .scene-item {
+    flex: 1 1 140px;
+    text-align: center;
+    padding: 12px;
+    background: var(--cream);
+    border-radius: 10px;
+  }
+  .story .scene-item .emoji { font-size: 2em; margin-bottom: 6px; }
+  .story .scene-item p { font-size: 0.82em; color: var(--dark); margin:0; }
+
+  /* ── CAMPAIGN BLOCK ── */
+  .campaign {
+    background: var(--white);
+    border-radius: 14px;
+    margin: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .campaign h2 {
+    font-size: 1.2em;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .campaign p {
+    font-size: 0.9em;
+    color: var(--light);
+    margin-bottom: 12px;
+  }
+  .steps {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .step {
+    flex: 1 1 28%;
+    text-align: center;
+    padding: 12px 8px;
+    background: var(--cream);
+    border-radius: 10px;
+  }
+  .step .num {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--terra);
+  }
+  .step .desc {
+    font-size: 0.82em;
+    color: var(--dark);
+    margin-top: 4px;
+  }
+
+  .cta-block {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 12px;
+    text-decoration: none;
+  }
+  .cta-block:hover { background: #b8532a; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    margin: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .card h2 {
+    font-size: 1.1em;
+    color: var(--dark);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+  }
+
   .opts { display:flex; gap:12px; flex-wrap:wrap; }
-  .opt { flex:1 1 100%; background:var(--cream); border:2px solid #ddd; border-radius:10px; padding:14px; cursor:pointer; transition:0.15s; display:flex; align-items:center; gap:12px; position:relative; }
+  .opt {
+    flex:1 1 100%;
+    background: var(--cream);
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
   .opt:not(.selected) { opacity:0.75; filter:grayscale(20%); }
-  .opt:hover { border-color:var(--light); }
-  .opt.selected { border-color:var(--terracotta); background:#fff6e8; outline:3px solid var(--terracotta); }
-  .opt.selected::after { content:'\2713'; position:absolute; top:8px; right:8px; background:var(--terracotta); color:white; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:bold; }
-  .opt img { width:60px; height:60px; object-fit:cover; border-radius:8px; }
+  .opt:hover { border-color: var(--light); }
+  .opt.selected {
+    border-color: var(--terra);
+    background: #fff6e8;
+    outline: 3px solid var(--terra);
+  }
+  .opt.selected::after {
+    content:'\2713';
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--terra);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .opt img { width: 60px; height: 60px; object-fit:cover; border-radius:8px; }
   .opt .info { flex:1; }
   .opt .name { font-weight:700; font-size:1em; }
-  .opt .price { color:var(--red); font-weight:700; font-size:1.1em; }
-  .opt .desc { color:var(--light); font-size:0.82em; margin-top:4px; }
+  .opt .price { color: var(--terra); font-weight:700; font-size:1.1em; }
+  .opt .desc { color: var(--light); font-size:0.82em; margin-top:4px; }
 
-  /* Quantity */
-  .qty { display:flex; align-items:center; gap:8px; margin-top:12px; }
-  .qty button { background:var(--cream); border:1px solid var(--light); width:36px; height:36px; border-radius:50%; font-size:1.1em; cursor:pointer; }
+  .qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .qty button {
+    background: var(--cream);
+    border: 1px solid var(--light);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1.1em;
+    cursor: pointer;
+  }
   .qty span { font-size:1.3em; font-weight:700; min-width:30px; text-align:center; }
 
-  /* Form */
   .field { margin:12px 0; }
-  .field label { display:block; font-weight:600; font-size:0.85em; color:var(--light); margin-bottom:4px; }
+  .field label {
+    display:block;
+    font-weight:600;
+    font-size:0.85em;
+    color: var(--light);
+    margin-bottom:4px;
+  }
   .field input, .field select, .field textarea {
-    width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px;
-    font-family:inherit; font-size:0.95em;
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-family:inherit;
+    font-size:0.95em;
   }
   .field textarea { min-height:70px; }
 
-  /* Summary */
-  .summary { background:var(--cream); border-radius:10px; padding:16px; margin:16px 0; }
-  .summary .row { display:flex; justify-content:space-between; padding:4px 0; font-size:0.9em; }
-  .summary .total { font-size:1.3em; font-weight:700; color:var(--dark); border-top:2px solid var(--red); padding-top:8px; margin-top:8px; }
+  .summary {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px;
+  }
+  .summary .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 0.9em;
+  }
+  .summary .total {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--dark);
+    border-top: 2px solid var(--terra);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
 
-  /* CTA */
-  .cta { display:block; width:100%; padding:16px; background:var(--terracotta); color:#fff;
-    border:none; border-radius:10px; font-size:1.2em; font-weight:700; cursor:pointer; }
-  .cta:hover { background:#b8532a; }
-  .cta small { display:block; font-size:0.7em; opacity:0.8; margin-top:4px; }
+  .cta {
+    display: block;
+    width: calc(100% - 32px);
+    padding: 16px;
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0 16px;
+  }
+  .cta:hover { background: #b8532a; }
+  .cta small {
+    display: block;
+    font-size: 0.7em;
+    opacity: 0.85;
+    margin-top: 4px;
+    font-weight: 400;
+  }
 
-  /* Footer */
-  .footer { text-align:center; padding:24px; color:var(--light); font-size:0.8em; border-top:1px solid #e0d0b0; margin-top:24px; }
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--light);
+    font-size: 0.8em;
+    border-top: 1px solid #e0d0b0;
+    margin-top: 32px;
+  }
+  .footer img.logo-sm {
+    width: 36px;
+    margin-bottom: 10px;
+    opacity: 0.6;
+  }
 
   @media(min-width:600px) {
     .opts-2 .opt { flex:1 1 48%; }
-    .opts-4 .opt { flex:1 1 22%; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-<div class="header">
-  <h1><span>TINTO</span> <span>Y RETRATO</span></h1>
-  <p>Café de origen · Líbano, Tolima · Precio justo al productor</p>
+<!-- ── HERO ── -->
+<div class="hero">
+  <img class="logo" src="img/logo.png" alt="Tinto y Retrato">
+  <div class="seal">🎄 NAVIDAD 2026</div>
+  <h1>Una noche para <span>recordar</span></h1>
+  <p class="sub">
+    365 días para vivirla.<br>
+    El regalo que hace inolvidable la noche del 24.
+  </p>
 </div>
 
-<!-- Step 1: Base -->
+<!-- ── STORY ── -->
+<div class="story">
+  <h2>El 24 de diciembre se abre una vez.</h2>
+  <p>
+    La mesa puesta. El tinto que la abuela sirve a media noche.<br>
+    Todos alrededor, la foto que siempre saca sonrisas.
+  </p>
+  <div class="scene">
+    <div class="scene-item">
+      <div class="emoji">👵</div>
+      <p>Esa foto de la abuela<br>con la familia reunida</p>
+    </div>
+    <div class="scene-item">
+      <div class="emoji">📅</div>
+      <p>Tu calendario 2027<br>con esa misma foto</p>
+    </div>
+    <div class="scene-item">
+      <div class="emoji">☕</div>
+      <p>Café de origen<br>para seguir compartiendo</p>
+    </div>
+  </div>
+  <p>
+    <strong>Un solo regalo para la noche del 24.</strong><br>
+    365 días para recordarla.
+  </p>
+</div>
+
+<!-- ── CAMPAIGN ── -->
+<div class="campaign">
+  <h2>Así funciona</h2>
+  <p>La foto que más quieres, restaurada gratis, en tu calendario 2027.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div class="desc">Nos mandas la foto de la familia</div></div>
+    <div class="step"><div class="num">2</div><div class="desc">La restauramos gratis en 24 horas</div></div>
+    <div class="step"><div class="num">3</div><div class="desc">La ponemos en tu calendario 2027</div></div>
+  </div>
+  <a class="cta-block" href="https://wa.me/573022131094?text=Hola%21+Quiero+restaurar+una+foto+para+el+calendario+2027+de+mi+familia" target="_blank">
+    🖼️ Manda tu foto gratis →
+  </a>
+</div>
+
+<!-- ── STEP 1: CALENDAR ── -->
 <div class="card">
-  <h2>1. Elige tu café</h2>
-  <div class="opts opts-2" id="baseOpts">
-    <div class="opt" data-id="cafe-500g" onclick="selectBase('cafe-500g')">
+  <h2>1. Tu calendario 2027</h2>
+  <div class="opts" id="calOpts">
+    <div class="opt selected" data-id="cal-base" onclick="selectCal('cal-base')">
+      <img src="img/calendario.png" alt="Calendario 2027">
+      <div class="info">
+        <div class="name">Calendario 2027</div>
+        <div class="price">$25,000</div>
+        <div class="desc">12 meses · 1 foto familiar · papel satinado</div>
+      </div>
+    </div>
+  </div>
+  <p style="color:var(--light);font-size:0.82em;margin-top:8px">
+    Elegimos la mejor foto de las que nos mandes. Marco clásico, diseño limpio.
+  </p>
+</div>
+
+<!-- ── STEP 2: ADD-ONS ── -->
+<div class="card">
+  <h2>2. Añade café de origen <span style="color:var(--light);font-size:0.75em">(opcional)</span></h2>
+  <p style="font-size:0.85em;color:var(--light);margin-bottom:12px">
+    Para que cuando llegue a servirse el tinto de media noche, tenga el mejor café.
+  </p>
+  <div class="opts opts-2" id="addonOpts">
+    <div class="opt" data-id="cafe-500g" onclick="toggleAddon('cafe-500g')">
       <img src="img/cafe-500g.png" alt="Café 1 lb">
       <div class="info">
         <div class="name">Café 1 lb</div>
-        <div class="price">$55,000</div>
-        <div class="desc">500g · Grano o molido · Rinde ~40 tazas</div>
+        <div class="price">+$48,000</div>
+        <div class="desc">500g · Grano o molido · Líbano, Tolima</div>
       </div>
     </div>
-    <div class="opt" data-id="cafe-250g" onclick="selectBase('cafe-250g')">
+    <div class="opt" data-id="cafe-250g" onclick="toggleAddon('cafe-250g')">
       <img src="img/cafe-250g.png" alt="Café ½ lb">
       <div class="info">
         <div class="name">Café ½ lb</div>
-        <div class="price">$29,000</div>
-        <div class="desc">250g · Grano o molido · Rinde ~20 tazas</div>
+        <div class="price">+$27,000</div>
+        <div class="desc">250g · Grano o molido · Líbano, Tolima</div>
       </div>
     </div>
   </div>
   <div class="field" style="margin-top:12px">
-    <label>Molienda</label>
+    <label>Molienda (si añades café)</label>
     <select id="grind">
       <option value="grano">En grano</option>
       <option value="molido">Molido (para filtrado/infusión)</option>
     </select>
   </div>
-</div>
-
-<!-- Step 2: Add-ons -->
-<div class="card">
-  <h2>2. Añade complementos <span style="color:var(--light);font-size:0.75em">(opcional)</span></h2>
-  <div class="opts opts-4" id="addonOpts">
-    <div class="opt" data-id="mug" onclick="toggleAddon('mug')">
-          <img src="img/taza.png" alt="Taza con foto">
-          <div class="info">
-            <div class="price" style="font-size:1em">+$28,000</div>
-            <div class="name">Taza con foto</div>
-            <div class="desc">Sublimada con tu foto</div>
-          </div>
-        </div>
-        <div class="opt" data-id="retablo" onclick="toggleAddon('retablo')">
-          <img src="img/retablo.png" alt="Retablo con foto">
-          <div class="info">
-            <div class="price" style="font-size:1em">+$100,000</div>
-            <div class="name">Retablo con foto</div>
-            <div class="desc">20x30cm · Madera</div>
-          </div>
-        </div>
-        <div class="opt" data-id="calendario" onclick="toggleAddon('calendario')">
-          <img src="img/calendario.png" alt="Calendario">
-          <div class="info">
-            <div class="price" style="font-size:1em">+$25,000</div>
-            <div class="name">Calendario</div>
-            <div class="desc">Personalizado 2027</div>
-          </div>
-        </div>
-        <div class="opt" data-id="posavasos" onclick="toggleAddon('posavasos')">
-          <img src="img/posavasos.png" alt="Posavasos">
-          <div class="info">
-            <div class="price" style="font-size:1em">+$12,000</div>
-            <div class="name">Posavasos</div>
-            <div class="desc">Acrilico con foto</div>
-          </div>
-        </div>
-  </div>
   <div id="addonQtys" style="margin-top:12px"></div>
 </div>
 
-<!-- Step 3: Photo -->
+<!-- ── STEP 3: PHOTO ── -->
 <div class="card">
   <h2>3. ¿Para quién es?</h2>
   <div class="field">
-    <label>¿Para quién es el regalo y cuál es la ocasión especial?</label>
-    <textarea id="photoNote" rows="2" placeholder="Ej: Para mi mamá por su cumpleaños, con una foto de cuando éramos niños..."></textarea>
+    <label>¿Quién aparece en la foto y por qué es especial?</label>
+    <textarea id="photoNote" rows="2" placeholder="Ej: Mi abuela con todos los nietos en la cena de Navidad..."></textarea>
   </div>
-  <p style="color:var(--light);font-size:0.85em">La foto y el link de pago se coordinan por WhatsApp al confirmar el pedido. También te contaremos promociones y descuentos especiales.</p>
+  <p style="color:var(--light);font-size:0.82em">
+    La foto la coordinas por WhatsApp al confirmar. Te mandamos la restauración gratis antes de decidir.
+  </p>
 </div>
 
-<!-- Step 4: Delivery -->
+<!-- ── STEP 4: DELIVERY ── -->
 <div class="card">
-  <h2>4. ¿Cómo lo quieres?</h2>
+  <h2>4. ¿Dónde lo recibes?</h2>
   <div class="field">
     <label>Nombre</label>
     <input id="name" placeholder="Tu nombre">
@@ -179,44 +438,42 @@
   </div>
 </div>
 
-<!-- Summary -->
+<!-- ── SUMMARY ── -->
 <div class="summary" id="summary">
   <h2 style="font-size:1em;color:var(--dark);margin-bottom:8px">Resumen del pedido</h2>
-  <div class="row"><span>Base</span><span id="sumBase">—</span></div>
-  <div class="row"><span>Complementos</span><span id="sumAddons">—</span></div>
-  <div class="row total"><span>Total estimado</span><span id="sumTotal">$0</span></div>
+  <div class="row"><span>Calendario</span><span id="sumCal">Calendario 2027</span></div>
+  <div class="row"><span>Extras</span><span id="sumAddons">—</span></div>
+  <div class="row total"><span>Total estimado</span><span id="sumTotal">$25,000</span></div>
 </div>
 
 <button class="cta" onclick="sendOrder()">
   Enviar pedido por WhatsApp
-  <small>Te confirmamos, coordinamos la foto y el pago</small>
+  <small>Te confirmamos, coordinamos la foto y te enviamos el link de pago</small>
 </button>
 
 <div class="footer">
-  Tinto Y Retrato · Café de origen · Líbano, Tolima<br>
-  Hecho con precio justo al productor
+  <img class="logo-sm" src="img/logo.png" alt="Tinto y Retrato"><br>
+  Tinto y Retrato · Café de origen · Líbano, Tolima<br>
+  Precio justo al campesino · Hecho a mano en Bogotá
 </div>
 
 </div>
 
 <script>
 const PRODUCTS = {
-  "cafe-500g": { name:"Café 1 lb", price:55000 },
-  "cafe-250g": { name:"Café ½ lb", price:29000 },
-  "mug":       { name:"Taza con foto",   price:28000 },
-  "retablo":   { name:"Retablo con foto",price:100000 },
-  "calendario":{ name:"Calendario",      price:25000 },
-  "posavasos": { name:"Posavasos",       price:12000 }
+  "cal-base":    { name:"Calendario 2027", price:25000 },
+  "cafe-500g":   { name:"Café 1 lb",       price:48000 },
+  "cafe-250g":   { name:"Café ½ lb",       price:27000 }
 };
 
-let selectedBase = null;
+let selectedCal = "cal-base";
 let selectedAddons = {};
 let addonQtys = {};
 
-function selectBase(id) {
-  selectedBase = id;
-  document.querySelectorAll('#baseOpts .opt').forEach(o => o.classList.remove('selected'));
-  document.querySelector(`#baseOpts .opt[data-id="${id}"]`).classList.add('selected');
+function selectCal(id) {
+  selectedCal = id;
+  document.querySelectorAll('#calOpts .opt').forEach(o => o.classList.remove('selected'));
+  document.querySelector(`#calOpts .opt[data-id="${id}"]`).classList.add('selected');
   updateSum();
 }
 
@@ -257,12 +514,9 @@ function chgQty(id, delta) {
 
 function updateSum() {
   let total = 0;
-  let baseText = '—';
-  if (selectedBase) {
-    total += PRODUCTS[selectedBase].price;
-    baseText = PRODUCTS[selectedBase].name;
-  }
-  document.getElementById('sumBase').textContent = baseText;
+  let calText = PRODUCTS[selectedCal]?.name || '—';
+  total += PRODUCTS[selectedCal]?.price || 0;
+  document.getElementById('sumCal').textContent = calText;
 
   let addonLines = [];
   for (let id of Object.keys(selectedAddons)) {
@@ -276,38 +530,42 @@ function updateSum() {
   document.getElementById('sumTotal').textContent = '$' + total.toLocaleString('es-CO');
 }
 
+function calcTotal() {
+  let t = PRODUCTS[selectedCal]?.price || 0;
+  for (let id of Object.keys(selectedAddons))
+    if (selectedAddons[id]) t += PRODUCTS[id].price * (addonQtys[id]||1);
+  return t;
+}
+
 function sendOrder() {
   let lines = [];
-  if (selectedBase) {
-    let grind = document.getElementById('grind').value;
-    lines.push(`- ${PRODUCTS[selectedBase].name} (${grind})`);
-  }
+
+  // Calendar
+  lines.push(`- ${PRODUCTS[selectedCal].name}`);
+
+  // Coffee
   for (let id of Object.keys(selectedAddons)) {
     if (!selectedAddons[id]) continue;
     let q = addonQtys[id]||1;
-    lines.push(`+ ${PRODUCTS[id].name} x${q}`);
+    let desc = PRODUCTS[id].name;
+    if (id.startsWith('cafe-')) desc += ` (${document.getElementById('grind').value})`;
+    lines.push(`+ ${desc} x${q}`);
   }
+
   let photo = document.getElementById('photoNote').value.trim();
   if (photo) lines.push(`+ Foto: ${photo}`);
+
   let name = document.getElementById('name').value.trim();
   let addr = document.getElementById('address').value.trim();
   let phone = document.getElementById('phone').value.trim();
 
-  let msg = `Hola! Quiero hacer un pedido:\n${lines.join('\n')}\n\nTotal estimado: $${total().toLocaleString('es-CO')}`;
+  let msg = `🎄 Hola! Quiero pedir un calendario personalizado:\n${lines.join('\n')}\n\nTotal estimado: $${calcTotal().toLocaleString('es-CO')}`;
   if (name) msg += `\nNombre: ${name}`;
-  if (addr) msg += `\nDireccion: ${addr}`;
-  if (phone) msg += `\nTelefono: ${phone}`;
+  if (addr) msg += `\nDirección: ${addr}`;
+  if (phone) msg += `\nTeléfono: ${phone}`;
 
   let url = 'https://wa.me/573022131094?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
-}
-
-function total() {
-  let t = 0;
-  if (selectedBase) t += PRODUCTS[selectedBase].price;
-  for (let id of Object.keys(selectedAddons))
-    if (selectedAddons[id]) t += PRODUCTS[id].price * (addonQtys[id]||1);
-  return t;
 }
 </script>
 </body>
