@@ -108,7 +108,7 @@
   <div class="eyebrow">Un combo para tomar, regalar y recordar</div>
   <h1>Café de origen y tu foto familiar<br>convertida en un <span>calendario 2027</span></h1>
   <p class="sub">Elige tu café de Líbano, Tolima, en grano o molido. Restauramos una foto especial y la imprimimos en uno o cinco calendarios para regalar esta Navidad.</p>
-  <div class="price-main">Combos desde $52.000 <small>Café ½ lb + 1 calendario personalizado + restauración incluida</small></div>
+  <div class="price-main">Combos desde $43.000 <small>Café ½ lb + 1 calendario personalizado + restauración incluida</small></div>
   <div class="trust-strip">
     <span>✅ Café incluido</span>
     <span>✅ Restauración incluida</span>
@@ -157,14 +157,14 @@
 <div class="opts" id="calQtyOpts">
   <div class="opt" data-id="1" onclick="selectCalQty('1')">
       <div class="name">Combo con 1 calendario</div>
-    <div class="price">$52.000 / $73.000</div>
+    <div class="price">$43.000 / $64.000</div>
    <div class="desc">Para regalar en una casa</div>
   </div>
   <div class="opt best selected" data-id="5" onclick="selectCalQty('5')">
     <span class="best-tag">✨ Mejor valor</span>
       <div class="name">Combo con 5 calendarios</div>
-      <div class="price">$127.000 / $148.000</div>
-   <div class="desc">$20.000 por calendario · Ahorras $25.000 frente a comprarlos por separado</div>
+      <div class="price">$107.000 / $128.000</div>
+   <div class="desc">$16.000 por calendario · Ahorras $45.000 frente a comprarlos sueltos</div>
   </div>
 </div>
 
@@ -173,10 +173,10 @@
   <div class="row"><span>Tu combo</span><span></span></div>
   <div class="row"><span id="sumCoffeeLabel">Café ½ lb</span><span id="sumCoffeePrice">$27,000</span></div>
   <div class="row"><span>Presentación</span><span id="sumGrind">En grano</span></div>
-  <div class="row"><span id="sumCalLabel">1 calendario</span><span id="sumCalPrice">$25,000</span></div>
+  <div class="row"><span id="sumCalLabel">1 calendario</span><span id="sumCalPrice">$16,000</span></div>
   <div class="row"><span>Restauración de foto</span><span>INCLUIDA</span></div>
   <div class="row"><span>Envío</span><span>Por confirmar</span></div>
-  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal">$52,000</span></div>
+  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal">$43,000</span></div>
 </div>
 
 <button class="cta" onclick="sendOrder()">
@@ -186,7 +186,7 @@
 
 <!-- PRICE SOURCE -->
 <div class="price-source">
-  Precios basados en <a href="https://github.com/jlvisualdg/tinto-y-retrato/blob/main/data/01_parametros.csv" target="_blank">01_parametros.csv</a> · Calendario según <code>precio_calendario</code> ($25.000) y <code>precio_calendario_combo</code> ($16.000) · Café según catálogo
+  Precios basados en <a href="https://github.com/jlvisualdg/tinto-y-retrato/blob/main/data/01_parametros.csv" target="_blank">01_parametros.csv</a> · Calendario en combo: <code>precio_calendario_combo</code> ($16.000) · Café según catálogo ($27.000 / $48.000)
 </div>
 
 <!-- RESORATION -->
@@ -239,10 +239,10 @@
   <div class="row"><span>Tu combo</span><span></span></div>
   <div class="row"><span id="sumCoffeeLabel2">Café ½ lb</span><span id="sumCoffeePrice2">$27,000</span></div>
   <div class="row"><span>Presentación</span><span id="sumGrind2">En grano</span></div>
-  <div class="row"><span id="sumCalLabel2">1 calendario</span><span id="sumCalPrice2">$25,000</span></div>
+  <div class="row"><span id="sumCalLabel2">1 calendario</span><span id="sumCalPrice2">$16,000</span></div>
   <div class="row"><span>Restauración</span><span>INCLUIDA</span></div>
   <div class="row"><span>Envío</span><span>Por confirmar</span></div>
-  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal2">$52,000</span></div>
+  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal2">$43,000</span></div>
 </div>
 
 <button class="cta" onclick="sendOrder()">
@@ -253,7 +253,7 @@
 <div class="footer">
   Tinto y Retrato · Café de origen · Líbano, Tolima<br>
   Precio justo al campesino · Hecho a mano en Bogotá<br>
-  <span style="font-size:0.85em;opacity:0.7">Precios con fuente en <code>01_parametros.csv</code> · Calendario $25,000 (ancla) · Calendario en combo $16,000</span>
+  <span style="font-size:0.85em;opacity:0.7">Precios con fuente en <code>01_parametros.csv</code> · Calendario en combo: <code>precio_calendario_combo</code> ($16.000)</span>
 </div>
 
 </div>
@@ -261,8 +261,8 @@
 <script>
 const PRICES = {
   coffee: { "cafe-250g": 27000, "cafe-500g": 48000 },
-  cal:    { "1": 25000, "5": 100000 },
-  calUnit: { "1": 25000, "5": 20000 }
+  cal:    { "1": 16000, "5": 80000 },
+  calUnit: { "1": 16000, "5": 16000 }
 };
 
 const LABELS = {
@@ -271,10 +271,10 @@ const LABELS = {
 };
 
 const COMBO_DISPLAY = {
-  "cafe-250g_1": { total: 52000, price: "Desde $52.000" },
-  "cafe-500g_1": { total: 73000, price: "$73.000" },
-  "cafe-250g_5": { total: 127000, price: "$127.000" },
-  "cafe-500g_5": { total: 148000, price: "$148.000" }
+  "cafe-250g_1": { total: 43000, price: "Desde $43.000" },
+  "cafe-500g_1": { total: 64000, price: "$64.000" },
+  "cafe-250g_5": { total: 107000, price: "$107.000" },
+  "cafe-500g_5": { total: 128000, price: "$128.000" }
 };
 
 let selectedCoffee = "cafe-250g";
