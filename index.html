@@ -3,328 +3,350 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendario inolvidable 2027 · Tinto y Retrato · El regalo del 24</title>
+<title>Combo navideño · Café de origen + Calendario 2027 · Tinto y Retrato</title>
 <style>
   :root { --dark:#3A2211; --light:#8B6F4E; --cream:#F5EDE0; --white:#FAFAF6; --terra:#C75B39; --green:#4A7C59; }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:Georgia,'Times New Roman',serif; background:var(--cream); color:var(--dark); line-height:1.5; }
   .container { max-width:700px; margin:0 auto; }
 
-  /* HERO */
-  .hero { background:var(--cream); text-align:center; padding:32px 24px 24px; border-bottom:3px solid var(--dark); }
-  .hero .logo-wrap { max-width:420px; margin:0 auto 12px; }
-  .hero .logo-wrap img { width:100%; height:auto; display:block; }
-  .hero .seal { display:inline-block; border:2px solid var(--dark); color:var(--dark); padding:4px 18px; font-size:0.7em; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
-  .hero h1 { font-size:1.9em; line-height:1.15; color:var(--dark); }
-  .hero h1 span { color:var(--terra); }
-  .hero p.sub { font-size:0.9em; color:var(--light); margin:6px 0 0; font-style:italic; }
+  /* TOP BAR */
+  .topbar { background:var(--dark); color:var(--cream); text-align:center; padding:6px 16px; font-size:0.65em; letter-spacing:1px; text-transform:uppercase; }
 
-  /* HERO FULL */
+  /* HERO */
+  .hero { background:var(--cream); text-align:center; padding:28px 24px 20px; border-bottom:3px solid var(--dark); }
+  .hero .logo-wrap { max-width:400px; margin:0 auto 10px; }
+  .hero .logo-wrap img { width:100%; height:auto; display:block; }
+  .hero .eyebrow { font-size:0.65em; letter-spacing:2px; color:var(--terra); font-weight:700; text-transform:uppercase; margin-bottom:6px; }
+  .hero h1 { font-size:1.7em; line-height:1.2; color:var(--dark); }
+  .hero h1 span { color:var(--terra); }
+  .hero .sub { font-size:0.82em; color:var(--light); margin:6px auto 12px; max-width:480px; }
+  .hero .price-main { font-size:1.5em; font-weight:700; color:var(--dark); }
+  .hero .price-main small { font-size:0.55em; font-weight:400; color:var(--light); display:block; margin-top:2px; }
+  .hero .trust-strip { font-size:0.65em; color:var(--light); margin-top:10px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .hero .trust-strip span { display:inline-block; }
+  .trust-strip { font-size:0.62em; color:var(--light); margin-top:10px; text-align:center; }
+
+  /* HERO IMAGE */
   .hero-full { width:100%; }
   .hero-full img { width:100%; height:auto; display:block; }
-  .hero-full .caption { padding:12px 24px 16px; text-align:center; background:var(--white); border-bottom:6px double var(--cream); }
-  .hero-full .caption h2 { font-size:1em; color:var(--dark); }
-  .hero-full .caption p { font-size:0.82em; color:var(--light); margin:2px 0 0; }
+  .hero-full .caption { padding:12px 24px 14px; text-align:center; background:var(--white); border-bottom:6px double var(--cream); }
+  .hero-full .caption h2 { font-size:0.95em; color:var(--dark); }
+  .hero-full .caption p { font-size:0.78em; color:var(--light); margin:2px 0 0; }
 
   /* DIVIDER */
-  .brand-divider { text-align:center; padding:22px 24px 16px; background:var(--cream); }
-  .brand-divider h2 { font-size:1.1em; color:var(--dark); }
-  .brand-divider .sub { font-size:0.82em; color:var(--light); margin:4px auto 0; max-width:400px; }
-  .brand-divider .line { width:40px; height:2px; background:var(--terra); margin:8px auto 0; }
+  .always { text-align:center; padding:18px 24px 14px; background:var(--white); border-bottom:6px double var(--cream); }
+  .always h2 { font-size:1em; color:var(--dark); }
+  .always p { font-size:0.78em; color:var(--light); margin:3px auto 0; max-width:440px; }
 
-  /* TWO-COLUMN GRID */
-  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; width:100%; border-bottom:6px double var(--cream); }
-  .hero-grid .hero-img { width:100%; position:relative; }
-  .hero-grid .hero-img img { width:100%; height:auto; display:block; }
-  .hero-grid .hero-img .label { position:absolute; bottom:0; left:0; right:0; background:rgba(250,250,246,0.92); padding:8px 10px; text-align:center; }
-  .hero-grid .hero-img .label h3 { font-size:0.72em; color:var(--dark); margin:0; line-height:1.2; }
-  .hero-grid .hero-img .label p { font-size:0.6em; color:var(--light); margin:2px 0 0; line-height:1.2; }
+  /* SECTION TITLE */
+  .section-title { text-align:center; padding:20px 16px 6px; }
+  .section-title h2 { font-size:1.05em; color:var(--dark); margin-bottom:2px; }
+  .section-title .sub { font-size:0.78em; color:var(--liight); margin-bottom:10px; }
 
-  /* PRICING */
-  .pricing { padding:24px 16px 8px; text-align:center; }
-  .pricing h2 { font-size:1.25em; color:var(--dark); margin-bottom:2px; }
-  .pricing .sub { font-size:0.82em; color:var(--light); margin-bottom:16px; }
-  .tiers { display:flex; flex-direction:column; gap:8px; max-width:400px; margin:0 auto; }
-  .tier { width:100%; border:2px solid #d5c5ad; background:var(--white); padding:12px 16px; cursor:pointer; text-align:left; position:relative; }
-  .tier:hover { border-color:var(--light); }
-  .tier.selected { border-color:var(--dark); background:var(--cream); border-width:3px; }
-  .tier.selected::after { content:'\2713'; position:absolute; top:8px; right:10px; color:var(--dark); font-size:1em; font-weight:700; }
-  .tier .row1 { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .tier .qty-label { font-weight:700; font-size:0.92em; color:var(--dark); }
-  .tier .qty-label small { font-weight:400; font-size:0.72em; color:var(--light); }
-  .tier .per-unit { font-size:1.05em; font-weight:700; color:var(--dark); }
-  .tier .per-unit .strike { text-decoration:line-through; color:#bbb; font-weight:400; font-size:0.72em; margin-right:3px; }
-  .tier .row2 { display:flex; align-items:center; justify-content:space-between; margin-top:3px; }
-  .tier .total-price { font-size:0.8em; color:var(--light); }
-  .tier .save-badge { display:inline-block; background:var(--green); color:#fff; font-size:0.7em; font-weight:700; padding:1px 8px; letter-spacing:0.5px; }
-  .tier.best { border-color:var(--dark); border-style:double; background:#fff6e8; }
-  .tier.best .best-tag { position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:var(--dark); color:var(--cream); font-size:0.6em; font-weight:700; letter-spacing:1px; padding:2px 14px; text-transform:uppercase; white-space:nowrap; }
+  /* SELECTOR CARDS */
+  .opts { display:flex; gap:8px; flex-wrap:wrap; max-width:400px; margin:0 auto; padding:0 16px; }
+  .opt { flex:1 1 48%; border:2px solid #d5c5ad; background:var(--white); padding:12px; cursor:pointer; text-align:left; position:relative; }
+  .opt:hover { border-color:var(--light); }
+  .opt.selected { border-color:var(--dark); background:var(--cream); border-width:3px; }
+  .opt.selected::after { content:'\2713'; position:absolute; top:6px; right:8px; color:var(--dark); font-size:0.9em; font-weight:700; }
+  .opt .name { font-weight:700; font-size:0.88em; color:var(--dark); }
+  .opt .price { color:var(--terra); font-weight:700; font-size:0.9em; }
+  .opt .desc { font-size:0.72em; color:var(--light); margin-top:2px; }
+  .opt.best { border-color:var(--dark); border-style:double; background:#fff6e8; }
+  .opt.best .best-tag { position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:var(--dark); color:var(--cream); font-size:0.55em; font-weight:700; letter-spacing:1px; padding:2px 12px; text-transform:uppercase; white-space:nowrap; }
 
-  /* COFFEE OPTIONS */
-  .coffee-section { padding:8px 16px 4px; max-width:400px; margin:0 auto; }
-  .coffee-section h3 { font-size:1em; color:var(--dark); margin-bottom:2px; text-align:center; }
-  .coffee-section .sub { font-size:0.78em; color:var(--light); margin-bottom:10px; text-align:center; }
-  .coffee-opts { display:flex; gap:8px; flex-wrap:wrap; }
-  .coffee-opt { flex:1 1 48%; border:2px solid #d5c5ad; background:var(--white); padding:10px 12px; cursor:pointer; text-align:left; position:relative; }
-  .coffee-opt:hover { border-color:var(--light); }
-  .coffee-opt.selected { border-color:var(--dark); background:var(--cream); border-width:3px; }
-  .coffee-opt.selected::after { content:'\2713'; position:absolute; top:6px; right:8px; color:var(--dark); font-size:0.9em; font-weight:700; }
-  .coffee-opt .name { font-weight:700; font-size:0.88em; color:var(--dark); }
-  .coffee-opt .price { color:var(--terra); font-weight:700; font-size:0.95em; }
-  .coffee-opt .desc { font-size:0.72em; color:var(--light); margin-top:1px; }
-
-  /* STEPS */
-  .steps-section { padding:20px 16px 4px; text-align:center; }
-  .steps-section h2 { font-size:1.05em; color:var(--dark); margin-bottom:10px; }
-  .steps-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:400px; margin:0 auto; }
-  .step-box { flex:1 1 110px; text-align:center; padding:8px 6px; border:1px solid #d5c5ad; background:var(--white); }
-  .step-box .num { font-size:1.1em; font-weight:700; color:var(--terra); }
-  .step-box .desc { font-size:0.7em; color:var(--dark); margin-top:2px; }
-
-  /* FORM */
-  .form-section { padding:20px 16px; max-width:420px; margin:0 auto; }
-  .form-section h2 { font-size:1em; color:var(--dark); margin-bottom:12px; text-align:center; }
-  .field { margin:8px 0; }
+  /* GRIND */
+  .field { max-width:400px; margin:10px auto; padding:0 16px; }
   .field label { display:block; font-weight:600; font-size:0.75em; color:var(--light); margin-bottom:2px; }
   .field input, .field textarea, .field select { width:100%; padding:8px 10px; border:1px solid #ccc; font-family:inherit; font-size:0.9em; background:var(--white); }
   .field textarea { min-height:50px; }
-  .summary-box { border:2px solid var(--dark); padding:10px 14px; margin:12px 0; background:var(--cream); }
+
+  /* SUMMARY & C TA */
+  .summary-box { border:2px solid var(--dark); padding:10px 14px; margin:12px auto; background:var(--cream); max-width:400px; }
   .summary-box .row { display:flex; justify-content:space-between; padding:2px 0; font-size:0.82em; }
   .summary-box .total { font-size:1.1em; font-weight:700; color:var(--dark); border-top:2px solid var(--dark); padding-top:4px; margin-top:4px; }
-  .cta { display:block; width:100%; padding:14px; background:var(--terra); color:#fff; border:none; font-size:1em; font-weight:700; cursor:pointer; text-align:center; }
+  .cta { display:block; width:calc(100% - 32px); max-width:400px; margin:0 auto; padding:14px; background:var(--terra); color:#fff; border:none; font-size:1em; font-weight:700; cursor:pointer; text-align:center; }
   .cta:hover { background:#b8532a; }
-  .cta small { display:block; font-size:0.6em; opacity:0.85; margin-top:2px; font-weight:400; }
-  .footer { text-align:center; padding:20px 24px; color:var(--light); font-size:0.72em; border-top:1px solid #d5c5ad; margin-top:20px; }
+  .cta small { display:block; font-size0.6em; opacity:0.85; margin-top:2px; font-weight:400; }
+
+  /* STEPS */
+  .steps-section { padding:20px 16px 4px; text-align:center; }
+  .steps-section h2 { font-size:1em; color:var(--dark); margin-bottom:10px; }
+  .steps-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:400px; margin:0 auto; }
+  .step-box { flex:1 1 110px; text-align:center; padding:8px 6px; border:1px solid #d5c5ad; background:var(--white); }
+  .step-box .num { font-size:1em; font-weight:700; color:var(--terra); }
+  .step-box .desc { font-size:0.65em; color:var(--dark); margin-top:2px; }
+
+  /* FORM */
+  .form-section { padding:16px 16px; max-width:420px; margin:0 auto; }
+  .form-section h2 { font-size:0.95em; color:var(--dark); margin-bottom:10px; text-align:center; }
+  .field-group { margin:8px 0; }
+
+  /* PRICE SOURCE */
+  .price-source { font-size:0.55em; color:var(--light); text-align:center; margin-top:16px; padding:0 16px; }
+  .price-source a { color:var(--terra); }
+
+  .footer { text-align:center; padding:20px 24px; color:var(--light); font-size:0.7em; border-top:1px solid #d5c5ad; margintop:20px; }
 
   @media(min-width:600px) {
-    .hero .logo-wrap { max-width:500px; }
-    .hero h1 { font-size:2.2em; }
-    .tier { padding:14px 18px; }
+    .hero .logo-wrap { max-width:480px; }
+    .hero h1 { font-size:2em; }
+    .opt { padding:14px 16px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
+<!-- TOP BAR -->
+<div class="topbar">🎄 Navidad 2026 · Café de origen + Calendario personalizado</div>
+
 <!-- HERO -->
 <div class="hero">
   <div class="logo-wrap"><img src="img/logo.png" alt="Tinto y Retrato"></div>
-  <div class="seal">Navidad 2026</div>
-  <h1>Una noche para <span>recordar</span></h1>
-  <p class="sub">365 días para vivirla. El regalo de la noche del 24.</p>
-</div>
-
-<!-- HERO IMAGE -->
-<div class="hero-full">
-  <img src="img/hero-recuerdo.png" alt="Calendario inolvidable 2027">
-  <div class="caption">
-    <h2>Tu historia en un calendario. Doce meses. Una foto que lo cambia todo.</h2>
-    <p>Foto restaurada gratis · Impresa en tu calendario 2027 · Papel satinado</p>
+  <div class="eyebrow">Un combo para tomar, regalar y recordar</div>
+  <h1>Café de origen y tu foto familiar<br>convertida en un <span>calendario 2027</span></h1>
+  <p class="sub">Elige tu café de Líbano, Tolima, en grano o molido. Restauramos una foto especial y la imprimimos en uno o cinco calendarios para regalar esta Navidad.</p>
+  <div class="price-main">Combos desde $52.000 <small>Café ½ lb + 1 calendario personalizado + restauración incluida</small></div>
+  <div class="trust-strip">
+    <span>✅ Café incluido</span>
+    <span>✅ Restauración incluida</span>
+    <span>✅ Hecho en Bogotá</span>
   </div>
 </div>
 
-<!-- DIVIDER -->
-<div class="brand-divider">
-  <h2>Un calendario con historia. Un café con origen.</h2>
-  <p class="sub">Café de Líbano, Tolima. Precio justo al campesino.</p>
-  <div class="line"></div>
+<!-- ALWAYS -->
+<div class="always">
+ <h2>El café siempre va. Tú eliges cómo y para cuántos.</h2>
+  <p>Todos los pedidos incluyen café de origen. Primero eliges el tamaño y la presentación. Después eliges uno o cinco calendarios.</p>
 </div>
 
-<!-- TWO-COLUMN -->
-<div class="hero-grid">
-  <div class="hero-img">
-    <img src="img/hero-recuerdo.png" alt="Calendario inolvidable">
-   <div class="label">
-      <h3>Doce meses con tu foto</h3>
-      <p>Restauramos la que más quieras</p>
-    </div>
+<!-- STEP 1: COFFEE SIZ -->
+<div class="section-title">
+ <h2>1. Elige el tamaño del café</h2>
+</div>
+<div class="opts" id="coffeeSizeOpts">
+  <div class="opt selected" data-id="cafe-250g" onclick="selectCoffeeSize('cafe-250g')">
+    <div class="name">Café ½ lb / 227g</div>
+ <div class="price">$27.000 dentro del combo</div>
+  <div class="desc">Ideal para acompañar un regalo personal.</div>
   </div>
-  <div class="hero-img">
-    <img src="img/hero-calidad.png" alt="Café de origen">
-    <div class="label">
-      <h3>Café de la finca a tu taza</h3>
-      <p>Líbano, Tolima · Precio justo</p>
-    </div>
- </div>
+ <div class="opt" data-id="cafe-500g" onclick="selectCoffeeSize('cafe-500g')">
+
+ <div class="name">Café 1 lb / 454 g</div>
+      <div class="price">$48.000 dentro del combo</div>
+   <div class="desc">Para compartir más tazas en familia.</div>
+  </div>
 </div>
 
-<!-- PRICING + CALENDAR IMAGE -->
+<!-- STEP 2: GRIND -->
+<div class="field">
+  <label>2.  Elige la presentación</label>
+  <select id="grind">
+   <option value="grano">En grano — Para molerlo justo antes de preparar</option>
+    <option value="molido">Molido — Listo para preparar (molienda para filtrado/infusión)</option>
+  </select>
+</div>
+
+<!-- STEP 3: CAlENDAR QTY -->
+<div class="section-title">
+ <h2>3.  Elige la cantidad de calendarios</h2>
+  <p class="sub">La misma foto restaurada en cada calendario</p>
+</div>
+<div class="opts" id="calQtyOpts">
+  <div class="opt" data-id="1" onclick="selectCalQty('1')">
+      <div class="name">Combo con 1 calendario</div>
+    <div class="price">$52.000 / $73.000</div>
+   <div class="desc">Para regalar en una casa</div>
+  </div>
+  <div class="opt best selected" data-id="5" onclick="selectCalQty('5')">
+    <span class="best-tag">✨ Mejor valor</span>
+      <div class="name">Combo con 5 calendarios</div>
+      <div class="price">$127.000 / $148.000</div>
+   <div class="desc">$20.000 por calendario · Ahorras $25.000 frente a comprarlos por separado</div>
+  </div>
+</div>
+
+<!-- DYNAMIC SUMMARY -->
+<div class="summary-box" id="summaryBox">
+  <div class="row"><span>Tu combo</span><span></span></div>
+  <div class="row"><span id="sumCoffeeLabel">Café ½ lb</span><span id="sumCoffeePrice">$27,000</span></div>
+  <div class="row"><span>Presentación</span><span id="sumGrind">En grano</span></div>
+  <div class="row"><span id="sumCalLabel">1 calendario</span><span id="sumCalPrice">$25,000</span></div>
+  <div class="row"><span>Restauración de foto</span><span>INCLUIDA</span></div>
+  <div class="row"><span>Envío</span><span>Por confirmar</span></div>
+  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal">$52,000</span></div>
+</div>
+
+<button class="cta" onclick="sendOrder()">
+  Continuar pedido por WhatsApp
+  <small>Aún no se realizará ningún cobro. Primero confirmaremos foto, disponibilidad, envío y fecha.</small>
+</button>
+
+<!-- PRICE SOURCE -->
+<div class="price-source">
+  Precios basados en <a href="https://github.com/jlvisualdg/tinto-y-retrato/blob/main/data/01_parametros.csv" target="_blank">01_parametros.csv</a> · Calendario según <code>precio_calendario</code> ($25.000) y <code>precio_calendario_combo</code> ($16.000) · Café según catálogo
+</div>
+
+<!-- RESORATION -->
+<div class="section-title">
+ <h2>De una foto guardada a un regalo para todo 2027</h2>
+  <p class="sub">Envíanos una foto familiar. La restauramos y preparamos el diseño del calendario.</p>
+</div>
+
+<!-- COFFE ORIGIN -->
+<div class="section-title">
+  <h2>El café que acompaña el recuerdo</h2>
+  <p class="sub">Café de origen de Líbano, Tolima. Precio justo al campesino.</p>
+</div>
 <div style="text-align:center;padding:0;width:100%">
-  <img src="img/producto-calendario.png" alt="Calendario inolvidable 2027" style="width:100%;height:auto;display:block">
-</div>
-<div class="pricing">
- <h2>Calendario inolvidable 2027</h2>
-  <p class="sub">Elige tus calendarios y añade café de origen</p>
-  <div class="tiers" id="tierList">
-
-  <div class="tier" data-id="single" onclick="selectTier('single')">
-      <div class="row1">
-        <span class="qty-label">1 calendario</span>
-        <span class="per-unit">$25,000</span>
-      </div>
-      <div class="row2">
-        <span class="total-price">Precio regular</span>
-        <span></span>
-      </div>
-    </div>
-
-    <div class="tier best selected" data-id="pack5" onclick="selectTier('pack5')">
-      <span class="best-tag">✨ Mejor valor</span>
-      <div class="row1">
-        <span class="qty-label">5 calendarios — toda la familia</span>
-        <span class="per-unit"><span class="strike">$25,000</span> $20,000</span>
-      </div>
-      <div class="row2">
-        <span class="total-price">Total: $100,000</span>
-        <span class="save-badge">AHORRAS $25,000</span>
-      </div>
-    </div>
-
-  </div>
+  <img src="img/cafe-500g.png" alt="Café de origen Líbano, Tolima" style="width:100%;height:auto;display:block">
 </div>
 
-<!-- COFFEE + IMAGE -->
-<div style="text-align:center;padding:0;width:100%">
-  <img src="img/cafe-500g.png" alt="Café de origen Líbano Tolima" style="width:100%;height:auto;display:block">
-</div>
-<div class="coffee-section">
-  <h3>Añade café de origen</h3>
- <p class="sub">Para que el tinto de media noche sea el mejor</p>
-  <div class="coffee-opts">
-
-   <div class="coffee-opt selected" data-id="cafe-250g" onclick="selectCoffee('cafe-250g')">
-      <div class="name">Café ½ lb</div>
-      <div class="price">+$27,000</div>
-      <div class="desc">Líbano, Tolima</div>
-    </div>
-
-    <div class="coffee-opt" data-id="cafe-500g" onclick="selectCoffee('cafe-500g')">
-      <div class="name">Café 1 lb</div>
-      <div class="price">+$48,000</div>
-      <div class="desc">Líbano, Tolima</div>
-    </div>
-
-  </div>
-
-  <div class="field" style="margin-top:10px">
-    <label>Molienda</label>
-    <select id="grind">
-      <option value="grano">En grano</option>
-      <option value="molido">Molido (para filtrado/infusión)</option>
-    </select>
-  </div>
-</div>
-
-<!-- STEPS -->
+<!-- HOW IT WORKS -->
 <div class="steps-section">
-  <h2>Cómo funciona</h2>
+ <h2>Cómo funciona</h2>
   <div class="steps-row">
-    <div class="step-box"><div class="num">1</div><div class="desc">Mandas la foto familiar</div></div>
-    <div class="step-box"><div class="num">2</div><div class="desc">La restauramos gratis en 24 h</div></div>
-    <div class="step-box"><div class="num">3</div><div class="desc">La imprimimos en tu calendario</div></div>
+    <div class="step-box"><div class="num">1</div><div class="desc">Elige el café y los calendarios</div></div>
+   <div class="step-box"><div class="num">2</div><div class="desc">Envíanos la foto familiar</div></div>
+    <div class="step-box"><div class="num">3</div><div class="desc">Aprobación, pago y producción</div></div>
   </div>
 </div>
 
 <!-- FORM -->
-<div class="form-section" id="form">
-  <h2>Pide tu café y calendario personalizado</h2>
-
-  <div class="field">
-    <label>¿Para quién es y qué foto quieres?</label>
-    <textarea id="photoNote" rows="1" placeholder="Ej: Mi abuela con todos los nietos en Navidad..."></textarea>
+<div class="form-section">
+  <div class="field-group">
+    <label>¿Para quién es y qué foto quieres usar?</label>
+   <textarea id="photoNote" rows="1" placeholder="Ej: Mi abuela con todos los nietos en Navidad..."></textarea>
   </div>
-
-  <div class="field">
-    <label>Nombre</label>
+ <div class="field-group">
+   <label>Nombre</label>
    <input id="name" placeholder="Tu nombre">
   </div>
-
-  <div class="field">
-    <label>Teléfono</label>
+  <div class="field-group">
+    <label>WhatsApp</label>
     <input id="phone" type="tel" placeholder="300 123 4567">
   </div>
-
-  <div class="field">
-    <label>Dirección de entrega</label>
-    <input id="address" placeholder="Barrio, dirección, torre, apto">
+  <div class="field-group">
+    <label>Ciudad y departamento</label>
+    <input id="city" placeholder="Ej: Bogotá, Cundinamarca">
   </div>
-
-  <div class="summary-box" id="summaryBox">
-    <div class="row"><span>Calendarios</span><span id="sumName">5 calendarios</span></div>
-    <div class="row"><span>Café</span><span id="sumCoffee">Café ½ lb</span></div>
-    <div class="row"><span>Restauración de foto</span><span>GRATIS</span></div>
-    <div class="row total"><span>Total</span><span id="sumTotal">$127,000</span></div>
-  </div>
-
-  <button class="cta" onclick="sendOrder()">
-    Enviar pedido por WhatsApp
-   <small>Te confirmamos, coordinamos la foto y te enviamos el link de pago</small>
-  </button>
 </div>
+
+<!-- BOTOM CTA -->
+<div class="summary-box">
+  <div class="row"><span>Tu combo</span><span></span></div>
+  <div class="row"><span id="sumCoffeeLabel2">Café ½ lb</span><span id="sumCoffeePrice2">$27,000</span></div>
+  <div class="row"><span>Presentación</span><span id="sumGrind2">En grano</span></div>
+  <div class="row"><span id="sumCalLabel2">1 calendario</span><span id="sumCalPrice2">$25,000</span></div>
+  <div class="row"><span>Restauración</span><span>INCLUIDA</span></div>
+  <div class="row"><span>Envío</span><span>Por confirmar</span></div>
+  <div class="row total"><span>Subtotal del combo</span><span id="sumTotal2">$52,000</span></div>
+</div>
+
+<button class="cta" onclick="sendOrder()">
+  Continuar pedido por WhatsApp
+  <small>Sin costo hasta confirmar foto, disponibilidad y envío</small>
+</button>
 
 <div class="footer">
   Tinto y Retrato · Café de origen · Líbano, Tolima<br>
-  Precio justo al campesino · Hecho a mano en Bogotá
+  Precio justo al campesino · Hecho a mano en Bogotá<br>
+  <span style="font-size:0.85em;opacity:0.7">Precios con fuente en <code>01_parametros.csv</code> · Calendario $25,000 (ancla) · Calendario en combo $16,000</span>
 </div>
 
 </div>
 
 <script>
-const TIERS = {
-  "single": { unit:25000, total:25000,  save:0,     label:"1 calendario" },
-  "pack5":  { unit:20000, total:100000, save:25000, label:"5 calendarios" }
-};
-const COFFEE = {
-  "cafe-250g": { price:27000, label:"Café ½ lb" },
-  "cafe-500g": { price:48000, label:"Café 1 lb" }
+const PRICES = {
+  coffee: { "cafe-250g": 27000, "cafe-500g": 48000 },
+  cal:    { "1": 25000, "5": 100000 },
+  calUnit: { "1": 25000, "5": 20000 }
 };
 
-let selectedTier = "pack5";
+const LABELS = {
+  coffee: { "cafe-250g": "Café ½ lb", "cafe-500g": "Café 1 lb" },
+  cal:    { "1": "1 calendario", "5": "5 calendarios" }
+};
+
+const COMBO_DISPLAY = {
+  "cafe-250g_1": { total: 52000, price: "Desde $52.000" },
+  "cafe-500g_1": { total: 73000, price: "$73.000" },
+  "cafe-250g_5": { total: 127000, price: "$127.000" },
+  "cafe-500g_5": { total: 148000, price: "$148.000" }
+};
+
 let selectedCoffee = "cafe-250g";
+let selectedCal = "1";
 
-function selectTier(id) {
-  selectedTier = id;
-  document.querySelectorAll('.tier').forEach(t => t.classList.remove('selected'));
-  document.querySelector(`.tier[data-id="${id}"]`).classList.add('selected');
-  updateSum();
-}
-
-function selectCoffee(id) {
+function selectCoffeeSize(id) {
   selectedCoffee = id;
-  document.querySelectorAll('.coffee-opt').forEach(c => c.classList.remove('selected'));
-  document.querySelector(`.coffee-opt[data-id="${id}"]`).classList.add('selected');
-  updateSum();
+  document.querySelectorAll('#coffeeSizeOpts .opt').forEach(o => o.classList.remove('selected'));
+  document.querySelector(`#coffeeSizeOpts .opt[data-id="${id}"]`).classList.add('selected');
+  updateCombo();
 }
 
-function updateSum() {
-  const t = TIERS[selectedTier];
-  const c = COFFEE[selectedCoffee];
-  document.getElementById('sumName').textContent = t.label;
-  document.getElementById('sumCoffee').textContent = c.label;
-  document.getElementById('sumTotal').textContent = '$' + (t.total + c.price).toLocaleString('es-CO');
+function selectCalQty(id) {
+  selectedCal = id;
+  document.querySelectorAll('#calQtyOpts .opt').forEach(o => o.classList.remove('selected'));
+  document.querySelector(`#calQtyOpts .opt[data-id="${id}"]`).classList.add('selected');
+  updateCombo();
 }
+
+function updateCombo() {
+  const key = `${selectedCoffee}_${selectedCal}`;
+  const combo = COMBO_DISPLAY[key];
+  const cofPrice = PRICES.coffee[selectedCoffee];
+  const calPrice = PRICES.cal[selectedCal];
+  const grind = document.getElementById('grind').value;
+
+  document.getElementById('sumCoffeeLabel').textContent = LABELS.coffee[selectedCoffee];
+  document.getElementById('sumCoffeePrice').textContent = '$' + cofPrice.toLocaleString('es-CO');
+  document.getElementById('sumCoffeeLabel2').textContent = LABELS.coffee[selectedCoffee];
+  document.getElementById('sumCoffeePrice2').textContent = '$' + cofPrice.toLocaleString('es-CO');
+
+  document.getElementById('sumCalLabel').textContent = LABELS.cal[selectedCal];
+  document.getElementById('sumCalPrice').textContent = '$' + calPrice.toLocaleString('es-CO');
+  document.getElementById('sumCalLabel2').textContent = LABELS.cal[selectedCal];
+  document.getElementById('sumCalPrice2').textContent = '$' + calPrice.toLocaleString('es-CO');
+
+  document.getElementById('sumGrind').textContent = grind === 'grano' ? 'En grano' : 'Molido';
+  document.getElementById('sumGrind2').textContent = grind === 'grano' ? 'En grano' : 'Molido';
+
+  document.getElementById('sumTotal').textContent = '$' + combo.total.toLocaleString('es-CO');
+  document.getElementById('sumTotal2').textContent = '$' + combo.total.toLocaleString('es-CO');
+}
+
+// Update on grind change
+document.getElementById('grind').addEventListener('change', updateCombo);
 
 function sendOrder() {
-  const t = TIERS[selectedTier];
-  const c = COFFEE[selectedCoffee];
+  const key = `${selectedCoffee}_${selectedCal}`;
+  const combo = COMBO_DISPLAY[key];
+  const cofPrice = PRICES.coffee[selectedCoffee];
+  const calPrice = PRICES.cal[selectedCal];
   const grind = document.getElementById('grind').value;
   const photo = document.getElementById('photoNote').value.trim();
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
-  const addr = document.getElementById('address').value.trim();
+  const city = document.getElementById('city').value.trim();
 
-  let msg = `🎄 Hola! Quiero pedir:\n- ${t.label}`;
-  msg += `\n- ${c.label} (${grind})`;
+  let msg = `🎄 Hola, quiero armar mi combo de Navidad:\n`;
+  msg += `- ${LABELS.coffee[selectedCoffee]} (${grind})`;
+  msg += `\n- ${LABELS.cal[selectedCal]}`;
   if (photo) msg += `\n- Foto: ${photo}`;
-  msg += `\n\nTotal: $${(t.total + c.price).toLocaleString('es-CO')}`;
-  if (selectedTier === "pack5") msg += ` (ahorras $${t.save.toLocaleString('es-CO')})`;
+  msg += `\n\nSubtotal: $${combo.total.toLocaleString('es-CO')} COP antes del envío`;
+  if (city) msg += `\nMi entrega sería en: ${city}`;
   if (name) msg += `\nNombre: ${name}`;
-  if (addr) msg += `\nDirección: ${addr}`;
-  if (phone) msg += `\nTeléfono: ${phone}`;
+  if (phone) msg += `\nWhatsApp: ${phone}`;
 
   const url = 'https://wa.me/573022131094?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
 }
+
+// Init
+updateCombo();
 </script>
 </body>
 </html>
