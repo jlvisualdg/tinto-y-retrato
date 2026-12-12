@@ -148,7 +148,10 @@
  </div>
 </div>
 
-<!-- PRICING -->
+<!-- PRICING + CALENDAR IMAGE -->
+<div style="text-align:center;padding:0;width:100%">
+  <img src="img/producto-calendario.png" alt="Calendario inolvidable 2027" style="width:100%;height:auto;display:block">
+</div>
 <div class="pricing">
  <h2>Calendario inolvidable 2027</h2>
   <p class="sub">Elige tus calendarios y añade café de origen</p>
@@ -180,29 +183,35 @@
   </div>
 </div>
 
-<!-- COFFEE -->
+<!-- COFFEE + IMAGE -->
+<div style="text-align:center;padding:0;width:100%">
+  <img src="img/cafe-500g.png" alt="Café de origen Líbano Tolima" style="width:100%;height:auto;display:block">
+</div>
 <div class="coffee-section">
-  <h3>Añade café de origen (opcional)</h3>
+  <h3>Añade café de origen</h3>
  <p class="sub">Para que el tinto de media noche sea el mejor</p>
   <div class="coffee-opts">
 
-   <div class="coffee-opt selected" data-id="none" onclick="selectCoffee('none')">
-     <div class="name">Sin café</div>
-      <div class="price">—</div>
-    </div>
-
-   <div class="coffee-opt" data-id="cafe-250g" onclick="selectCoffee('cafe-250g')">
+   <div class="coffee-opt selected" data-id="cafe-250g" onclick="selectCoffee('cafe-250g')">
       <div class="name">Café ½ lb</div>
       <div class="price">+$27,000</div>
-      <div class="desc">Líbano, Tolima · Grano o molido</div>
+      <div class="desc">Líbano, Tolima</div>
     </div>
 
     <div class="coffee-opt" data-id="cafe-500g" onclick="selectCoffee('cafe-500g')">
       <div class="name">Café 1 lb</div>
       <div class="price">+$48,000</div>
-      <div class="desc">Líbano, Tolima · Grano o molido</div>
+      <div class="desc">Líbano, Tolima</div>
     </div>
 
+  </div>
+
+  <div class="field" style="margin-top:10px">
+    <label>Molienda</label>
+    <select id="grind">
+      <option value="grano">En grano</option>
+      <option value="molido">Molido (para filtrado/infusión)</option>
+    </select>
   </div>
 </div>
 
@@ -214,11 +223,6 @@
     <div class="step-box"><div class="num">2</div><div class="desc">La restauramos gratis en 24 h</div></div>
     <div class="step-box"><div class="num">3</div><div class="desc">La imprimimos en tu calendario</div></div>
   </div>
-</div>
-
-<!-- PRODUCT IMAGE -->
-<div style="text-align:center;padding:0;width:100%">
-  <img src="img/producto-calendario.png" alt="Calendario inolvidable 2027" style="width:100%;height:auto;display:block">
 </div>
 
 <!-- FORM -->
@@ -246,10 +250,10 @@
   </div>
 
   <div class="summary-box" id="summaryBox">
-    <div class="row"><span>Calendarios</span><span id="sumName">5 × $20,000</span></div>
-    <div class="row"><span>Café</span><span id="sumCoffee">—</span></div>
+    <div class="row"><span>Calendarios</span><span id="sumName">5 calendarios</span></div>
+    <div class="row"><span>Café</span><span id="sumCoffee">Café ½ lb</span></div>
     <div class="row"><span>Restauración de foto</span><span>GRATIS</span></div>
-    <div class="row total"><span>Total</span><span id="sumTotal">$100,000</span></div>
+    <div class="row total"><span>Total</span><span id="sumTotal">$127,000</span></div>
   </div>
 
   <button class="cta" onclick="sendOrder()">
@@ -271,13 +275,12 @@ const TIERS = {
   "pack5":  { unit:20000, total:100000, save:25000, label:"5 calendarios" }
 };
 const COFFEE = {
-  "none":      { price:0,     label:"Sin café" },
   "cafe-250g": { price:27000, label:"Café ½ lb" },
   "cafe-500g": { price:48000, label:"Café 1 lb" }
 };
 
 let selectedTier = "pack5";
-let selectedCoffee = "none";
+let selectedCoffee = "cafe-250g";
 
 function selectTier(id) {
   selectedTier = id;
@@ -304,13 +307,14 @@ function updateSum() {
 function sendOrder() {
   const t = TIERS[selectedTier];
   const c = COFFEE[selectedCoffee];
+  const grind = document.getElementById('grind').value;
   const photo = document.getElementById('photoNote').value.trim();
   const name = document.getElementById('name').value.trim();
   const phone = document.getElementById('phone').value.trim();
   const addr = document.getElementById('address').value.trim();
 
   let msg = `🎄 Hola! Quiero pedir:\n- ${t.label}`;
-  if (selectedCoffee !== "none") msg += `\n- ${c.label}`;
+  msg += `\n- ${c.label} (${grind})`;
   if (photo) msg += `\n- Foto: ${photo}`;
   msg += `\n\nTotal: $${(t.total + c.price).toLocaleString('es-CO')}`;
   if (selectedTier === "pack5") msg += ` (ahorras $${t.save.toLocaleString('es-CO')})`;
