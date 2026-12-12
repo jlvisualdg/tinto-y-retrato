@@ -64,31 +64,43 @@
     font-style: italic;
   }
 
-  /* ── FULL-WIDTH PHOTO SECTIONS ── */
-  .photo-section {
+  /* ── HERO TWO-COLUMN PHOTO GRID ── */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
     width: 100%;
+    border-bottom: 6px double var(--cream);
   }
-  .photo-section img {
+  .hero-grid .hero-img {
+    width: 100%;
+    position: relative;
+  }
+  .hero-grid .hero-img img {
     width: 100%;
     height: auto;
     display: block;
   }
-  .photo-section .caption {
-    padding: 18px 24px 22px;
+  .hero-grid .hero-img .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250,250,246,0.92);
+    padding: 10px 12px;
     text-align: center;
-    background: var(--white);
-    border-bottom: 6px double var(--cream);
   }
-  .photo-section .caption h2 {
-    font-size: 1.1em;
+  .hero-grid .hero-img .label h3 {
+    font-size: 0.78em;
     color: var(--dark);
-    margin-bottom: 3px;
+    margin: 0;
+    line-height: 1.3;
   }
-  .photo-section .caption p {
-    font-size: 0.88em;
+  .hero-grid .hero-img .label p {
+    font-size: 0.65em;
     color: var(--light);
-    max-width: 480px;
-    margin: 0 auto;
+    margin: 2px 0 0;
+    line-height: 1.2;
   }
 
   /* ── PRICING TIERS ── */
@@ -344,39 +356,21 @@
   <p class="sub">365 días para vivirla. El regalo que hace inolvidable la noche del 24.</p>
 </div>
 
-<!-- ── PHOTO 1: Family Christmas ── -->
-<div class="photo-section">
-  <img src="img/6-familia-navidad.png" alt="Familia reunida en Navidad, abuela sirviendo tinto">
-  <div class="caption">
-    <h2>La mesa puesta. El tinto que la abuela sirve a media noche.</h2>
-    <p>Es la foto que siempre saca sonrisas. La que todos tienen guardada.</p>
+<!-- ── TWO-COLUMN HERO PHOTOS ── -->
+<div class="hero-grid">
+  <div class="hero-img">
+    <img src="img/hero-recuerdo.png" alt="El recuerdo que se vive todo el año">
+    <div class="label">
+      <h3>El recuerdo que se vive todo el año</h3>
+      <p>Tu foto restaurada en un calendario 2027</p>
+    </div>
   </div>
-</div>
-
-<!-- ── PHOTO 2: Abuela with coffee ── -->
-<div class="photo-section">
-  <img src="img/8-abuela-hija-cafe.png" alt="Abuela e hija compartiendo tinto">
-  <div class="caption">
-    <h2>Ahora ese momento vive en un calendario para todo el año.</h2>
-    <p>Restauramos la foto gratis. La imprimimos en tu calendario 2027. Y el recuerdo los acompaña los 12 meses.</p>
-  </div>
-</div>
-
-<!-- ── PHOTO 3: The calendar ── -->
-<div class="photo-section">
-  <img src="img/13-calendario-familia-v3.png" alt="Calendario 2027 personalizado con foto familiar">
-  <div class="caption">
-    <h2>Tu calendario 2027.</h2>
-    <p>12 meses · Papel satinado · Marco clásico · Tu foto familiar restaurada</p>
-  </div>
-</div>
-
-<!-- ── PHOTO 4: Family + calendar ── -->
-<div class="photo-section">
-  <img src="img/14-familia-calendario-fondo-v3.png" alt="Familia con calendario">
-  <div class="caption">
-    <h2>Un regalo para la noche del 24. 365 días para recordarla.</h2>
-    <p>Porque la Navidad no debería durar una noche. Porque la foto de la familia merece estar presente todo el año.</p>
+  <div class="hero-img">
+    <img src="img/hero-calidad.png" alt="Café de origen y momentos juntos">
+    <div class="label">
+      <h3>Café de origen y momentos juntos</h3>
+      <p>Líbano, Tolima · Precio justo al campesino</p>
+    </div>
   </div>
 </div>
 
