@@ -23,7 +23,7 @@
 
   .container { max-width: 700px; margin:0 auto; padding:0; }
 
-  /* ── HERO — full width logo, cream bg, woodcut feel ── */
+  /* ── HERO ── */
   .hero {
     background: var(--cream);
     text-align: center;
@@ -64,22 +64,58 @@
     font-style: italic;
   }
 
+  /* ── PRODUCT SHOWCASE ── */
+  .showcase {
+    text-align: center;
+    padding: 32px 20px 20px;
+    background: var(--white);
+    border-bottom: 6px double var(--cream);
+  }
+  .showcase h2 {
+    font-size: 1.25em;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .showcase .sub {
+    font-size: 0.9em;
+    color: var(--light);
+    margin-bottom: 20px;
+  }
+  .showcase .product-img {
+    max-width: 320px;
+    margin: 0 auto 16px;
+    border: 2px solid var(--cream);
+    padding: 8px;
+    background: #fff;
+  }
+  .showcase .product-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .showcase .product-caption {
+    font-size: 0.82em;
+    color: var(--light);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
   /* ── STORY ── */
   .story {
     background: var(--white);
-    padding: 32px 24px;
+    padding: 28px 24px 32px;
     text-align: center;
     border-bottom: 6px double var(--cream);
   }
   .story h2 {
-    font-size: 1.25em;
+    font-size: 1.15em;
     color: var(--dark);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
   .story p {
-    font-size: 0.95em;
+    font-size: 0.92em;
     color: var(--light);
-    max-width: 500px;
+    max-width: 480px;
     margin: 0 auto 14px;
   }
   .story .scene {
@@ -87,19 +123,31 @@
     flex-wrap: wrap;
     gap: 14px;
     justify-content: center;
-    margin: 20px 0;
+    margin: 18px 0;
   }
   .story .scene-item {
-    flex: 1 1 130px;
+    flex: 1 1 140px;
     text-align: center;
-    padding: 14px 10px;
+    padding: 12px 8px;
     border: 1px solid var(--cream);
     background: var(--cream);
   }
-  .story .scene-item .emoji { font-size: 1.8em; margin-bottom: 6px; }
-  .story .scene-item p { font-size: 0.8em; color: var(--dark); margin:0; }
+  .story .scene-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 6px;
+    border: 1px solid var(--light);
+  }
+  .story .scene-item p {
+    font-size: 0.78em;
+    color: var(--dark);
+    margin: 0;
+    line-height: 1.3;
+  }
 
-  /* ── PRICING TIERS — scroll & see value grow ── */
+  /* ── PRICING TIERS ── */
   .pricing {
     padding: 28px 16px 8px;
     text-align: center;
@@ -134,9 +182,7 @@
     text-align: left;
     position: relative;
   }
-  .tier:hover {
-    border-color: var(--light);
-  }
+  .tier:hover { border-color: var(--light); }
   .tier.selected {
     border-color: var(--dark);
     background: var(--cream);
@@ -217,7 +263,7 @@
 
   /* ── How it works ── */
   .steps-section {
-    padding: 24px 16px;
+    padding: 24px 16px 8px;
     text-align: center;
   }
   .steps-section h2 {
@@ -255,24 +301,6 @@
     color: var(--dark);
     margin-top: 3px;
   }
-
-  .cta-block {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-    margin: 16px auto 0;
-    padding: 14px;
-    background: var(--terra);
-    color: #fff;
-    border: none;
-    font-size: 1em;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    letter-spacing: 0.5px;
-  }
-  .cta-block:hover { background: #b8532a; }
 
   /* ── FORM ── */
   .form-section {
@@ -357,25 +385,17 @@
     margin-top: 24px;
   }
 
-  /* ── Woodcut decorative touches ── */
-  .divider {
-    width: 60px;
-    height: 2px;
-    background: var(--dark);
-    margin: 6px auto 16px;
-  }
-
-  /* ── Responsive ── */
   @media(min-width:600px) {
     .hero .logo-wrap { max-width: 520px; }
     .tier { padding: 16px 20px; }
+    .showcase .product-img { max-width: 360px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-<!-- ── HERO — logo full width, cream bg ── -->
+<!-- ── HERO ── -->
 <div class="hero">
   <div class="logo-wrap">
     <img src="img/logo.png" alt="Tinto y Retrato">
@@ -385,25 +405,37 @@
   <p class="sub">365 días para vivirla. El regalo que hace inolvidable la noche del 24.</p>
 </div>
 
+<!-- ── PRODUCT SHOWCASE ── -->
+<div class="showcase">
+  <h2>El calendario que cuenta tu historia</h2>
+  <p class="sub">Tu foto favorita, restaurada e impresa en un calendario para todo el año</p>
+  <div class="product-img">
+    <img src="img/calendario.png" alt="Calendario 2027 personalizado">
+  </div>
+  <p class="product-caption">
+    Calendario 2027 · 12 meses · Papel satinado · Marco clásico · Tu foto familiar restaurada
+  </p>
+</div>
+
 <!-- ── STORY ── -->
 <div class="story">
-  <h2>El 24 de diciembre se abre una vez.</h2>
+  <h2>La noche del 24, el regalo que se vive todo el año</h2>
   <p>
     La mesa puesta. El tinto que la abuela sirve a media noche.<br>
     Todos alrededor, la foto que siempre saca sonrisas.
   </p>
   <div class="scene">
     <div class="scene-item">
-      <div class="emoji">👵</div>
-      <p>La abuela con la<br>familia reunida</p>
+      <img src="img/calendario.png" alt="Calendario 2027">
+      <p>Tu calendario 2027<br>con la foto familiar</p>
     </div>
     <div class="scene-item">
-      <div class="emoji">📅</div>
-      <p>Tu calendario 2027<br>con esa misma foto</p>
+      <img src="img/cafe-500g.png" alt="Café de origen">
+      <p>Café de origen<br>Líbano, Tolima</p>
     </div>
     <div class="scene-item">
-      <div class="emoji">☕</div>
-      <p>Tinto de origen<br>para todo el año</p>
+      <img src="img/calendario.png" alt="Recuerdo en la nevera">
+      <p>El recuerdo<br>que los acompaña</p>
     </div>
   </div>
   <p><strong>Un regalo para la noche del 24.</strong> 365 días para recordarla.</p>
